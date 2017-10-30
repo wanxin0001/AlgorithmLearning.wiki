@@ -7,6 +7,7 @@
 * there has to be a comparison operation about 'mid' elements
 ** Compare to target / leftmost / rightmost / neighbor ... etc.
 * Closest / smallest larger than / largest smaller than / smallest larger or equals / largest smaller or equals / first occurrence / last occurrence ...
+* We do not even know the right/left boundary of the sequence. Search in unknown sized array.
 
 ## 理解二分法的三个层次
 * 头尾指针，取中点，判断往哪儿走
