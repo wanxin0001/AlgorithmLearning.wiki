@@ -84,6 +84,7 @@ Solution: if the nums[mid] >= target, right = mid; else left = mid;
 * Sqrt(x)
 *  278. First Bad Version
 * 162. Find Peak Element (Notice: You should compare mid with mid + 1 and mid - 1, rather than left and right.)
+* [L-small]一个数字在一个排好序的数组里面出现了> 1/4，求这个数  （数字必然是1/4， 2/3， 3/4 位置，用binarySearch 找到left，right 边界，进而计算size） 
 
 ## Rotated questions
 *  153. Find Minimum in Rotated Sorted Array
