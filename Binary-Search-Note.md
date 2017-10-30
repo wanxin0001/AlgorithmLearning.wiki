@@ -1,0 +1,70 @@
+## Question Type:
+* Find the **any/first/last** position of target in nums.
+* Find Minimum in Rotated Sorted Array
+* Search in Rotated Sorted Array
+* 进一步理解二分法，保留有答案的那一半 (Eg: Find Peak Element)
+
+## 理解二分法的三个层次
+* 头尾指针，取中点，判断往哪儿走
+* 寻找满足某个条件的第一个或最后一个位置
+* 保留剩下的一定有解的那一半
+
+## Time Complexity in Coding Interview
+* O(1) 极少
+* O(logn)几乎是二分法
+* O(n^(1/2)) 几乎是分解质因数 （？？？）
+* O(n) 高频
+* O(nlogn) 一般都可能要排序
+* O(n^2) 数组，枚举，动态规划
+* O(n^3) 数组，枚举，动态规划
+* O(2^n) 与组合有关的搜索
+* O(n!) 与排列有关的搜索
+
+## Binary Search Common Template
+```java
+public int binarySearch(int[] nums, int target) {
+    if (nums == null || nums.length == 0) {
+        return -1;
+    }
+
+    int start = 0, end = nums.length - 1;
+    while (start + 1 < end) {
+        int mid = start + (end - start) / 2;
+        if (nums[mid] == target) {
+            end = mid;
+        } else if (nums[mid] < target) {
+            start = mid;
+        } else {
+            end = mid;
+        }
+    }
+
+    if (nums[start] == target) {
+        return start;
+    }
+    if (nums[end] == target) {
+        return end;
+    }
+    return -1;
+}
+```
+
+# Sample questions
+* Classical Binary Search (http://www.lintcode.com/en/problem/classical-binary-search/)
+* First Position of Target (http://www.lintcode.com/en/problem/first-position-of-target/)
+Solution: if the nums[mid] >= target, right = mid; else left = mid;
+* Search a 2D Matrix (https://leetcode.com/problems/search-a-2d-matrix/description/) 
+(O(n) not very related to BinarySearch)
+* Search a 2D Matrix II (https://leetcode.com/problems/search-a-2d-matrix-ii/description/)
+* 35. Search Insert Position
+* Sqrt(x)
+*  278. First Bad Version
+* 162. Find Peak Element (Notice: You should compare mid with mid + 1 and mid - 1, rather than left and right.)
+
+## Rotated questions
+*  153. Find Minimum in Rotated Sorted Array
+* **Find Minimum in Rotated Sorted Array II**
+* **33. Search in Rotated Sorted Array** 
+(Need to notice >= rather than >)
+* **81. Search in Rotated Sorted Array II** 
+(Same with the last question. The solution is to compare if nums[left] < nums[mid] first. and if yes, then compare if target is between left and mid.  You should compare nums[left], nums[right] directly. It is meaningless.) 
