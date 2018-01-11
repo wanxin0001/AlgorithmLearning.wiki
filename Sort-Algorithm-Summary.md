@@ -52,6 +52,13 @@ public class Solution {
   }
 }
 ```
+**常见题目**
+- Array Shuffling: Given an array with integers, move all 0s to the right-end of the array. (2个挡板，3个区域，相向而行)
+- Rainbow sort (abcccabbcbbacaa -> aaaa bbbbb ccccc) (3个挡板，4个区域， 同向 ＋ 相向而行)
+Example:
+     aaaaaa  bbbbbb XXXXX Cccccc
+             i      j   k   [j,k]为未知探索区域
+
 ## Selection Sort
 The solution is: 每次for-loop找到最小值的**位置**，然后与其实位置进行交换。
 
@@ -315,9 +322,9 @@ class Solution {
     }
 }
 ```
-## Quick Sort
 
 ## Bubble Sort
 
 ## Bucket Sort
-  
+ 
+## Need to learn
