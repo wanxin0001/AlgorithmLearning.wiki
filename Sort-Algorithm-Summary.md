@@ -1,5 +1,57 @@
 ## Quick Sort
-
+两个挡板i，j，三个区间 a), b) c)的思想：
+a) [0...i）: i的左侧（不包含i）全部为比pivot小的数
+b）［i，j］：i 和j之间为未知探索区域
+c）（j...n - 1): j的右侧（不包含j）全部为比pivot大或等于的数
+```java
+public class Solution {
+  public int[] quickSort(int[] array) {
+    if (array == null || array.length == 0) {
+      return array;
+    }
+    
+    quickSortHelper(array, 0, array.length - 1);
+    return array;
+  }
+  
+  private void quickSortHelper(int[] array, int left, int right) {
+    if (left >= right) {
+      return;
+    }
+    
+    int pivot = partition(array, left, right);
+    
+    quickSortHelper(array, left, pivot - 1);
+    quickSortHelper(array, pivot + 1, right);
+  }
+  
+  private int partition(int[] array, int left, int right) {
+    int pivot = array[right];
+    int l = left;
+    int r = right - 1;
+    
+    while (l <= r) {
+      if (array[l] < pivot) {
+        l++;
+      } else if (array[r] >= pivot) {
+        r--;
+      } else {
+        swap(array, l, r);
+      }
+    }
+    
+    swap(array, l, right);
+    
+    return l; // notice it should return l rather than pivot since pivot is value and l is index.
+  }
+  
+  private void swap(int[] array, int left, int right) {
+    int tmp = array[left];
+    array[left] = array[right];
+    array[right] = tmp;
+  }
+}
+```
 ## Selection Sort
 The solution is: 每次for-loop找到最小值的**位置**，然后与其实位置进行交换。
 
