@@ -19,6 +19,8 @@ if (array[mid] < target) {
     mid = right;
 }
 ```
+- When you want to get average. Please don't forget to change int to double first. Otherwise, you may lose the precision.
+(346. Moving Average from Data Stream https://leetcode.com/problems/moving-average-from-data-stream/description/)
 
 # Need to research
 - LinkedList, ArrayDeque; Queue, Deque difference
