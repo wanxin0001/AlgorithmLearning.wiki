@@ -94,3 +94,7 @@ Solution: if the nums[mid] >= target, right = mid; else left = mid;
 (Need to notice >= rather than >)
 * **81. Search in Rotated Sorted Array II** 
 (Same with the last question. The solution is to compare if nums[left] < nums[mid] first. and if yes, then compare if target is between left and mid.  You should compare nums[left], nums[right] directly. It is meaningless.) 
+
+## Binary Search Variant 2.0"
+* Given a integer dictionary A of unknown size, where the numbers in the dictionary are sorted in ascending order, determine if a given target integer T is in the dictionary. Return the index of T in A, return -1 if T is not in A.
+(https://code.laioffer.com/editor/20/)
