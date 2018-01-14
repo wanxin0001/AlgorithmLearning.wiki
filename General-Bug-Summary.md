@@ -19,3 +19,6 @@ if (array[mid] < target) {
     mid = right;
 }
 ```
+
+# Need to research
+- LinkedList, ArrayDeque; Queue, Deque difference
