@@ -78,7 +78,7 @@ public int binarySearch(int[] array, int target) {
 * First Position of Target (http://www.lintcode.com/en/problem/first-position-of-target/)
 Solution: if the nums[mid] >= target, right = mid; else left = mid;
 * Search a 2D Matrix (https://leetcode.com/problems/search-a-2d-matrix/description/) 
-(O(n) not very related to BinarySearch)
+(We can do this by using BinarySearch)
 * Search a 2D Matrix II (https://leetcode.com/problems/search-a-2d-matrix-ii/description/)
 * 35. Search Insert Position
 * Sqrt(x)
