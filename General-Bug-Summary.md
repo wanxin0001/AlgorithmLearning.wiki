@@ -22,6 +22,8 @@ if (array[mid] < target) {
 - When you want to get average. Please don't forget to change int to double first. Otherwise, you may lose the precision.
 (346. Moving Average from Data Stream https://leetcode.com/problems/moving-average-from-data-stream/description/)
 
+- For some stack question, you may need to check peek() to see if you will push element to stack or not. **Do not forget stack or queue empty time **
 # Need to research
 - LinkedList, ArrayDeque; Queue, Deque difference
 - https://leetcode.com/problems/sliding-window-median/solution/
+
