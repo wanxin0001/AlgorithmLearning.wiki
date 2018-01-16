@@ -54,17 +54,21 @@ public ListNode reverseList(ListNode head) {
 }
 ```
 
-Recursion Solution:
+Recursion Solution (**Be careful!**):
 ```java
 pubilc ListNode reverseList(ListNode head) {
-	if (head == null || head.next == null) {
-		return head;
-	}
-	head.next.next = head;
-	head.next = null;
-	ListNode newHead = reverseList(head.next);
-
-	return newHead;
+	public ListNode reverseList(ListNode head) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        
+        ListNode nextNode = head.next;
+        
+        ListNode newHead = reverseList(nextNode);
+        nextNode.next = head;
+        head.next = null;
+        return newHead;
+    }
 }
 ```
 - Find the middle node of a linked list
