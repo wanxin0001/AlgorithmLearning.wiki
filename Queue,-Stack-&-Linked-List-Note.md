@@ -16,9 +16,80 @@ Pop(): O(n) -> Amortized time complexity O(1)
   1. Histogram中找最大的长方形
   2. reverse polish notation 逆波兰表达式的计算 a*(b + c) -> abc+*
   3. String的repeatedly deduplication. cabba -> caa -> c
+```
+infix                      post-fix
+a * (b + c)                abc+*
+We can use stack to solve the problem.
+
+Shunting Yard algorithm: convert a mid-fix expression to post-fix expression. (Reverse polish notation)
+https://en.wikipedia.org/wiki/Shunting-yard_algorithm
+```
 
 
 # Linked List
+Key points:
+- When you want to de-reference a ListNode, make sure it is not a NULL pointer.
+- **Never ever lost the control of the head pointer of the LinkedList**
+E1 <- E2    E3->E4-> .... En->NULL
+Head
+- Reverse a linked list template
+Iterative solution:
+```java
+public ListNode reverseList(ListNode head) {
+	if (head == null || head.next == null) {
+		return head;
+	}
 
+	ListNode prev = null
+	ListNode cur = head;
+
+	while (cur != null) {
+		ListNode next = cur.next;
+		cur.next = prev;
+		prev = cur;
+		cur = next;
+	}
+
+	return prev;
+}
+```
+
+Recursion Solution:
+```java
+pubilc ListNode reverseList(ListNode head) {
+	if (head == null || head.next == null) {
+		return head;
+	}
+	head.next.next = head;
+	head.next = null;
+	ListNode newHead = reverseList(head.next);
+
+	return newHead;
+}
+```
+- Find the middle node of a linked list
+```java
+public ListNode findMiddle(ListNode head) {
+	if (head == null) {
+		return head;
+	}
+
+	ListNode slow = head;
+	ListNode fast = head;
+
+	while (fast.next != null && fast.next.next != null) {
+		slow = slow.next;
+		fast = fast.next.next;
+	}
+
+	return slow;
+}
+```
 # Deque
 - 239. Sliding Window Maximum (https://leetcode.com/problems/sliding-window-maximum/description/)
+
+
+# Need to Learn
+- Histogram 中找最大的长方形
+- reverse polish notation
+- Shunting Yard algorithm
