@@ -9,6 +9,6 @@
 
 ### Classic Problems
 * Design a cache that can support: put(key, value), delete(key), get(key), List<Entry> getKMostRecentKeys(int k) -- most recently accessed k <key, value>s. (*HashMap + DDL maintain the access order.*)
-* Design LRU Cache (https://leetcode.com/problems/lru-cache/description/) (*Note: no matter get() or put(), before you move it to tail, don't forget to connect its prev and next nodes first.*)
+* Design LRU Cache (https://leetcode.com/problems/lru-cache/description/) (**Note: no matter get() or put(), before you move it to tail, don't forget to connect its prev and next nodes first.**)
 
 
