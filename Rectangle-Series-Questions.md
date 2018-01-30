@@ -35,3 +35,15 @@ Given n non-negative integers representing an elevation map where the width of e
 
 无需array，需要left, right, leftMaxVal, rightMaxVal 变量，比较leftMaxVal, rightMaxVal，谁小移谁，相向而行，求和。
 之所以谁小移谁，是因为我们只care最小的边界，未知区域内即使有很高的边界也无需care。
+
+###407. Trapping Rain Water II###
+
+https://leetcode.com/problems/trapping-rain-water-ii/description/
+
+Given an m x n matrix of positive integers representing the height of each unit cell in a 2D elevation map, compute the volume of water it is able to trap after raining.
+
+Note:
+Both m and n are less than 110. The height of each unit cell is greater than 0 and is less than 20,000.
+
+**Solution**
+用prirotyQueue把边界的cell存起来，每次弹出一个找四周未访问点，sum去加高度差，然后把该点的height(该店高度或水高度）加入priorityQueue。
