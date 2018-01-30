@@ -46,4 +46,5 @@ Note:
 Both m and n are less than 110. The height of each unit cell is greater than 0 and is less than 20,000.
 
 **Solution**
+
 用prirotyQueue把边界的cell存起来，每次弹出一个找四周未访问点，sum去加高度差，然后把该点的height(该店高度或水高度）加入priorityQueue。
