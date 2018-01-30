@@ -21,3 +21,17 @@ Idea是 set up a stack。Stack存idx，是个单调递增的stack。因为是单
 2. 考虑stack为空的情况
 3. 当不断弹出，stack为空时，left边界应该是0.
 4. 我们需要在最后加一个－1点，使右边缘的concer case得到考虑。
+
+### 42. Trapping Rain Water ###
+
+Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it is able to trap after raining.
+(https://leetcode.com/problems/trapping-rain-water/description/)
+
+**Solution 1**
+
+中心开花，对于每个点，向左看找最高的，向右找最大的。DP可以帮助我们找到每个点上左右最大值。然后求和。
+
+** Solution 2**
+
+无需array，需要left, right, leftMaxVal, rightMaxVal 变量，比较leftMaxVal, rightMaxVal，谁小移谁，相向而行，求和。
+之所以谁小移谁，是因为我们只care最小的边界，未知区域内即使有很高的边界也无需care。
