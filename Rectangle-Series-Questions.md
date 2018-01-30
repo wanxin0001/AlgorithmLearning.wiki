@@ -31,7 +31,7 @@ Given n non-negative integers representing an elevation map where the width of e
 
 中心开花，对于每个点，向左看找最高的，向右找最大的。DP可以帮助我们找到每个点上左右最大值。然后求和。
 
-** Solution 2**
+**Solution 2**
 
 无需array，需要left, right, leftMaxVal, rightMaxVal 变量，比较leftMaxVal, rightMaxVal，谁小移谁，相向而行，求和。
 之所以谁小移谁，是因为我们只care最小的边界，未知区域内即使有很高的边界也无需care。
