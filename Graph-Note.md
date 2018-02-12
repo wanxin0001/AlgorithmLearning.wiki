@@ -27,6 +27,17 @@ class Graph {
 ```
 Pros: space: O(|V| + |E|)
 
+### Some common scenarios:
+
+1. Using integers to denote each of the nodes in the graph.
+```java
+Map<Integer, List/Set<Integer>>
+     vertex    adjacent list(edges)
+
+Map<Integer, Map<Integer, Integer>>
+     vertex    neighbor, weight 
+```
+
 ## Classic Questions
 
 1. Two int arrays with same length, how to get the dot product?
