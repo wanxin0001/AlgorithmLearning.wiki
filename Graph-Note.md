@@ -28,6 +28,7 @@ class Graph {
 Pros: space: O(|V| + |E|)
 
 ## Classic Questions
+
 1. Two int arrays with same length, how to get the dot product?
 
 1.1 If the array is very long, but most of elements in the arrays are 0. How to improve it?
