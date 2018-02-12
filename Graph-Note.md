@@ -29,7 +29,13 @@ Pros: space: O(|V| + |E|)
 
 ## Classic Questions
 1. Two int arrays with same length, how to get the dot product?
-1.1 If the array is very long, but most of elements in the arrays are 0. How to improve it? (Answer: Two lists of Pairs (index, value). Move them together)
+
+1.1 If the array is very long, but most of elements in the arrays are 0. How to improve it?
+
+ (Answer: Two lists of Pairs (index, value). Move them together)
+
 Time: O(# of non-zero elemets in both of the two arrays)
+
 1.2 What if one of the array has very samll number of non-zeros, the other one has a lot of non-zeros? Two lists with size n1, n2, where n1 >> n2.
+
 (Answer: binary search. O(n2 * logn1))
