@@ -37,7 +37,14 @@ Map<Integer, List/Set<Integer>>
 Map<Integer, Map<Integer, Integer>>
      vertex    neighbor, weight 
 ```
+## Connected Graph
 
+A graph is connected only if it meets the requirement:
+**From any vertex vi, there exists a path from vi to any other vertex vj in the graph.**
+
+**It does not related to whether the graph is directed or not**
+
+**Tips: A connected graph can be represented by one of the the nodes in graph.** 
 ## Classic Questions
 
 1. Two int arrays with same length, how to get the dot product?
