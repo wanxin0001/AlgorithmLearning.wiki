@@ -26,6 +26,7 @@ class Graph {
 }
 ```
 Pros: space: O(|V| + |E|)
+Cons: Time complexity is O(v) to check whether there is an edge from a node to the other.
 
 ### Some common scenarios:
 
