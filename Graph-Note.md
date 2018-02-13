@@ -87,6 +87,62 @@ visiting
 visited
 ```
 
+```java
+class Vertex {
+    State state = UNVISITED;
+    List<Vertex> neighbors;
+}
+
+enum State {
+	UNVISITED, VISITING, VISITED;
+}
+
+void travers(Vertex v) {
+	dfs(v);
+}
+
+void dfs(Vertex v) {
+	if (v.state == VISITED) return;
+    if (v.state == VISITING) return; // there is a cycle.
+
+	v.state = VISITING; // first time entering the node
+	for (Vertex n : v.neighbors) {
+		dfs(n);
+	}
+	v.state = VISITED
+}
+```
+
+**In what scenario, we will need method 2 instead of method 1?**
+- **We would like to follow the order of mark the node visited last.**
+- **We would like to know if there is any cycle in the graph. If we don't care about distinguishing the cycle, we can use method 1.**
+
+### Three Categories of typical graphs
+
+                                       Mark Visited 1                     Mark Visited 2
+
+Tree                       do not need to mark visit at all: XXX               XXX
+
+DAG                                    necessary                             not need visiting
+
+Graph possibly with cycle           OK (can not detect cycle)                OK(can detect cycle)
+
+### One last thing: **Starting from one node x, DFS can only help you traverse all the nodes reachable from x.**
+So, what we need to do:
+```
+class Graph {
+	List<Vertex> vertices;
+}
+
+void traverse(Graph graph) {
+	for (Vertex v : graph.vertices) {
+		if v is not visited -> there is new (weak) connected compontent.
+	    dfs(v); // method 1 & method 2 both applicable
+	}
+}
+
+```
+
 
 ### Comparing to DFS on Binary Tree (a special kind of graph)
 
