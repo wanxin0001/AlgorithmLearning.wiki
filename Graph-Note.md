@@ -68,6 +68,15 @@ void dfs(Vertex v) {
 	}
 }
 ```
+- Time: O(|V| + |E|)
+- 每个node只会被visited一次 《＝》每个node只会被expand一次O（｜V｜）
+- 在expand一个node的时候，从这个node出发的所有edge都被generate一次 => 总共generate的次数 ＝＝ edge的总数 O（｜E｜）
+- 每个node可能被generate多次，但是只有第一次有效（mark visited），并且会继续从这个node expand
+
+### Comparing to DFS on Binary Tree (a special kind of graph)
+- Why we don't need to mark visited in this case?
+Because for each node in the tree, there is <= 1 incoming edges, there is no alternate paths reaching the node, in another word, during DFS, there is only one way to reach the node so that marking visited is unnecessary.
+
 
 ## Classic Questions
 
