@@ -74,7 +74,9 @@ void dfs(Vertex v) {
 - 每个node可能被generate多次，但是只有第一次有效（mark visited），并且会继续从这个node expand
 
 ### Comparing to DFS on Binary Tree (a special kind of graph)
+
 - Why we don't need to mark visited in this case?
+
 Because for each node in the tree, there is <= 1 incoming edges, there is no alternate paths reaching the node, in another word, during DFS, there is only one way to reach the node so that marking visited is unnecessary.
 
 
