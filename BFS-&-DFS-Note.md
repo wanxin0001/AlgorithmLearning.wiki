@@ -18,3 +18,5 @@ DFS 基本方法
 - How many different states should we try to put on this level? (每层有多少状态 case要try？)
 Eg：Print all subnets of a set S = {a, b, c}
 
+## Good Question
+- Permutations (https://leetcode.com/problems/permutations/description/). You can use SWAP method to get all permutations.
