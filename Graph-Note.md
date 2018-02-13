@@ -48,6 +48,9 @@ A graph is connected only if it meets the requirement:
 **Tips: A connected graph can be represented by one of the the nodes in graph.** 
 
 ## How would you do DFS from graph
+### Marking visited method 1
+- mark visited when first time **entering** the node
+- try to mark visited the node **before** all its decendants.
 **Mark the node as _visited_ when _first time_ entering the node.**
 ```java
 enum State {
