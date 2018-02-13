@@ -118,7 +118,7 @@ void dfs(Vertex v) {
 - **We would like to know if there is any cycle in the graph. If we don't care about distinguishing the cycle, we can use method 1.**
 
 ### Three Categories of typical graphs
-
+```
                                        Mark Visited 1                     Mark Visited 2
 
 Tree                       do not need to mark visit at all: XXX               XXX
@@ -126,7 +126,7 @@ Tree                       do not need to mark visit at all: XXX               X
 DAG                                    necessary                             not need visiting
 
 Graph possibly with cycle           OK (can not detect cycle)                OK(can detect cycle)
-
+```
 ### One last thing: **Starting from one node x, DFS can only help you traverse all the nodes reachable from x.**
 So, what we need to do:
 ```
