@@ -51,6 +51,7 @@ A graph is connected only if it meets the requirement:
 ### Marking visited method 1
 - mark visited when first time **entering** the node
 - try to mark visited the node **before** all its decendants.
+
 **Mark the node as _visited_ when _first time_ entering the node.**
 ```java
 enum State {
@@ -75,6 +76,17 @@ void dfs(Vertex v) {
 - 每个node只会被visited一次 《＝》每个node只会被expand一次O（｜V｜）
 - 在expand一个node的时候，从这个node出发的所有edge都被generate一次 => 总共generate的次数 ＝＝ edge的总数 O（｜E｜）
 - 每个node可能被generate多次，但是只有第一次有效（mark visited），并且会继续从这个node expand
+
+### Mark Visited Method 2
+**Starting N1, after visited all the nodes reachable from N1, then we mark N1 visited once and only once.**
+- Only after visited all the reachable nodes from n, we can make n visited
+- we need some additional state for each node in **"visiting"**: **a special marker of the nodes on the current DFS path to avoid duplicately visiting nodes.**
+```
+unvisited
+visiting
+visited
+```
+
 
 ### Comparing to DFS on Binary Tree (a special kind of graph)
 
