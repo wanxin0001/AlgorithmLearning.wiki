@@ -112,6 +112,10 @@ void dfs(Vertex v) {
 	v.state = VISITED
 }
 ```
+Time: O(|V| + |E|) - polynomial at most |V|^2.
+- for each node, only do dfs once and only once.
+- for each edge, only do dfs once and only once.
+
 
 **In what scenario, we will need method 2 instead of method 1?**
 - **We would like to follow the order of mark the node visited last.**
@@ -150,12 +154,12 @@ void traverse(Graph graph) {
 
 Because for each node in the tree, there is <= 1 incoming edges, there is no alternate paths reaching the node, in another word, during DFS, there is only one way to reach the node so that marking visited is unnecessary.
 
-### Mark visited method 3
+### Mark visited method 3 (O(# of paths))
 
 **We care about the path, instead of if the vertex is reachable in this case.**
 
 - find all possible paths from the start node, on the path there is no duplicate vertices.
-
+- 这个mark visited只是mark在**当前DFS path**上的node。 为了保证，**在当前这条DFS路径上没有cycle***
 ```java
 enum State {
 	UNVISITED, VISITED;
@@ -178,6 +182,15 @@ void allPaths(Vertex v) {
 }
 
 ```
+
+```
+                                     Mark Visited                  Mark Visited 1,2
+Tree                       no need (reason: no cycle), O(n)          O(n) = O(|V| + |E|) : **|E| = |V| - 1**
+DAG                        no need (reason: no cycle). worst O(b^V)   O(|E| + |V|)
+Graph with cycle              necessary, worst O(b^|V|)               O(|E| + |V|)
+b = branching factor
+```
+
 
 ## Classic Questions
 
