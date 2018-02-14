@@ -150,6 +150,34 @@ void traverse(Graph graph) {
 
 Because for each node in the tree, there is <= 1 incoming edges, there is no alternate paths reaching the node, in another word, during DFS, there is only one way to reach the node so that marking visited is unnecessary.
 
+### Mark visited method 3
+
+**We care about the path, instead of if the vertex is reachable in this case.**
+
+- find all possible paths from the start node, on the path there is no duplicate vertices.
+
+```java
+enum State {
+	UNVISITED, VISITED;
+}
+
+class Vertex {
+	List<Vertex> neighbors;
+	State state = State.UNVISITED;
+}
+
+void allPaths(Vertex v) {
+	if (v.state == VISITED) return;
+
+	v.state = VISITED;
+	for (Vertex n : v.neighbors) {
+		allPaths(n);
+	}
+
+	v.stae = UNVISITED;
+}
+
+```
 
 ## Classic Questions
 
