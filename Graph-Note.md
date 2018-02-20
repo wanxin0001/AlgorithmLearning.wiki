@@ -266,6 +266,11 @@ void execute(Vertex v, List<Vertex> topoOrder) {
 
 **Step 2: Reverse the topo order list**
 
+## Recursion vs. Recursion + Memorization vs. Topological Order
+F(n) =F(n - 1) + F(n - 2) --> the topological order must  be 1, 2, 3, 4, 5 ... n
+
+*Recursion + Memorization ==> the order of calculating the results for each of the subproblems is following the topological order.**
+
 ## Classic Questions
 
 1. Two int arrays with same length, how to get the dot product?
