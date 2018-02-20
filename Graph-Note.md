@@ -191,6 +191,69 @@ Graph with cycle              necessary, worst O(b^|V|)               O(|E| + |V
 b = branching factor
 ```
 
+## Topological Order
+
+The **valid** input is DAG:
+
+- Directed
+- Acyclic
+
+### There are basically two solutions for Topo-Sort
+- Based on BFS
+
+- Based on DFS
+
+### Proposal 1 (DFS)
+what kind of DFS we will need?
+
+**A task can be executed only when all its dependencies are cleared!**
+
+**We reverse the edge direction in the graph.**
+
+**When can you make the node as visited (executed)?**
+
+**Only when all vertices reachable from v are marked visited, we can mark v visited - to visit each vertex once and only once.**
+
+**Mark visited 2 to solve the problem of topological order**
+**topological order <==> the order of marking the nodes visited**
+```java
+enum State {
+	UNVISITED, VISITING, EXECUTED;
+}
+
+class Vertex {
+	List<Vertex> dependencies;
+	State state = State.UNVISITED;
+}
+
+List<Vertex> topoOrder(List<Vertex> graph) {
+	List<Vertex> topoOrder = new ArrayList();
+
+	for (Vertex v : List<Vertex> graph) {
+		execute(v, topoOrder);
+	}
+
+	return topoOrder;
+}
+
+void execute(Vertex v, List<Vertex> topoOrder) {
+	if (v.state == State.EXECUTED) {
+		return;
+	}
+
+	if (v.state == State.VISITING) {
+		throw new IlegelStateException("Cycle detected."); // there is a cycle
+	}
+
+	v.state = State.VISITING;
+	for (Vertex n : v.dependencies) {
+		executed(n, topoOrder);
+	}
+
+	v.state = State.EXECUTED; // run the task after all its dependencies finish.
+	topoOrder.add(v);
+}
+```
 
 ## Classic Questions
 
