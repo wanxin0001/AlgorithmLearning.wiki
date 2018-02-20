@@ -208,14 +208,20 @@ what kind of DFS we will need?
 
 **A task can be executed only when all its dependencies are cleared!**
 
-**We reverse the edge direction in the graph.**
+We reverse the edge direction in the graph.
 
-**When can you make the node as visited (executed)?**
+When can you make the node as visited (executed)?
 
 **Only when all vertices reachable from v are marked visited, we can mark v visited - to visit each vertex once and only once.**
 
-**Mark visited 2 to solve the problem of topological order**
-**topological order <==> the order of marking the nodes visited**
+- Mark visited 2 to solve the problem of topological order
+- topological order <==> the order of marking the nodes visited
+
+So,
+**Step1 - reverse the whole graph**
+
+**Step2 - Run DFS mark visited 2**
+
 ```java
 enum State {
 	UNVISITED, VISITING, EXECUTED;
@@ -254,6 +260,11 @@ void execute(Vertex v, List<Vertex> topoOrder) {
 	topoOrder.add(v);
 }
 ```
+
+### Better Proposal 2 (DFS)
+**Step 1: Run DFS mark visited 2 on the given graph to get the topo order list.**
+
+**Step 2: Reverse the topo order list**
 
 ## Classic Questions
 
