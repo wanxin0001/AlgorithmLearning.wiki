@@ -69,3 +69,49 @@ class Solution {
     }
 }
 ```
+
+Solution 2: Hierholzer算法
+```java
+path = []
+
+DFS(u):
+	While (u存在未被访问的边e(u,v))
+		mark边e(u,v)为访问
+		DFS(v)
+	End
+	path.pushLeft(u)
+
+```
+
+```java
+class Solution {
+    public List<String> findItinerary(String[][] tickets) {
+        List<String> result = new ArrayList<String>();
+        
+        if (tickets == null || tickets.length == 0) {
+            return result;
+        }
+        
+        Map<String, List<String>> graph = buildGraph(tickets);
+        
+        dfs("JFK", graph, result);
+        Collections.reverse(result);
+        return result;
+    }
+    
+    private void dfs(String node, Map<String, List<String>> graph, List<String> result) {
+        List<String> neis = graph.get(node);
+        
+        if (neis != null) {
+            while (neis.size() >= 1) {
+                String next = neis.get(0);
+                neis.remove(0);
+                
+                dfs(next, graph, result);
+            }
+        }
+        
+        result.add(node);
+    }
+}
+```
