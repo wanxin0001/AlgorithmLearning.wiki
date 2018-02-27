@@ -294,3 +294,33 @@ public class EulerianCycleTest extends AlgorithmTestBase {
 
 
 ```
+
+### 扩展
+**如何判断图是不是strong connected**
+1. 对于有向图
+- Pick up one vertex, check if it can go to any other vertexes;
+- Check if all other vertexes can go to this vertex. You can reverse the graph and do the first step.
+
+2. 对于无向图
+- Pick up one vertex, check if it can go to any other vertexes.
+
+**如何判断是不是欧拉环**
+1. 对于有向图
+- 图是连通的， 即图上任意二点总有路径连接
+- 所有点入度=出度
+
+2. 对于无向图
+- All vertices with non-zero degree are connected.
+- All vertices have even degree.
+
+**如何判断有没有欧拉path**
+1. 对于有向图
+- 图是连通的， 即图上任意二点总有路径连接
+- 满足下面两个条件中的一个：
+a) 有且只有一个点的入度比出度少1（作为欧拉路径的起点），有且只有一个点的入度比出度多1（作为终点），且其余点入度=出度
+
+b) 所有点入度=出度
+
+2. 对于无向图
+- All vertices with non-zero degree are connected.
+- If 0 or 2 vertices have odd degree and all other vertices have even degree. Note that only one vertex with odd degree is not possible in an undirected graph.
