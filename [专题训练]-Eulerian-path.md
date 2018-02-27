@@ -115,3 +115,182 @@ class Solution {
     }
 }
 ```
+
+## Question 2:
+A list of 火柴:
+
+[["blue”, “red”]
+
+[“red”, “violet”]
+
+[“cyan”, “blue”]
+
+[“blue”, “magenta”]
+
+[“magenta”, “cyan”]]
+
+颜色相同的可以排在一起：  ["blue”, “red”],  [red violet]
+
+火柴能不能连成圈? ---> 判定是否存在欧拉回路, 证明; 
+对于有向图，两个条件
+- Strong connected to every node
+a) From any node, it can go to all other nodes.
+b) From all other nodes, it can go to this node. You can reverse the graph and do a) 
+- 入度 ＝＝ 出度
+
+返回一个火柴组成的圈? --->找欧拉回路
+
+-> Hierholzer算法
+
+```java
+import java.util.List;
+import java.util.*;
+
+
+public class EulerianCycleTest extends AlgorithmTestBase {
+
+	@Override
+	public void runTest() {
+		String[][] notCycleSample = {{"blue", "red"}, {"red", "violet"}, 
+				{"cyan", "blue"}, {"blue", "magenta"}, {"magenta", "cyan"}};
+		
+		String[][] cycleSample = {{"blue", "red"}, {"red", "violet"}, 
+				{"cyan", "blue"}, {"violet", "magenta"}, {"magenta", "cyan"}};
+		
+		System.out.println("notCycleSample is cycle ? " + isEulerianCycle(notCycleSample));
+		System.out.println("cycleSample is cycle ? " + isEulerianCycle(cycleSample));
+		System.out.println("Cycle path: " + getEulerianPath(cycleSample).toString());
+	}
+	
+	
+	public boolean isEulerianCycle(String[][] matches) {
+		if (matches == null || matches.length <= 1) {
+			return false;
+		}
+		
+		Map<String, Integer> map = new HashMap<String, Integer>();
+		
+		for (String[] item : matches) {
+			update(map, item[0], 1);
+			update(map, item[1], -1);
+		}
+		
+		for (int val : map.values()) {
+			if (val != 0) {
+				return false;
+			}
+		}
+
+		// check if the graph is strong connected
+		Map<String, List<String>> graph = buildGraph(matches, true);
+		Map<String, List<String>> reverseGrap = buildGraph(matches, false);
+		
+		boolean isConnected = isConnectedByBFS(graph, matches[0][0]);
+		boolean isReversedConnected = isCoonnectedByDFS(reverseGrap, matches[0][0]);
+		
+		return isConnected && isReversedConnected;
+	}
+	
+	private boolean isCoonnectedByDFS(Map<String, List<String>> graph, String start) {
+		int size = graph.size();
+		Set<String> visited = new HashSet<String>();
+		
+		visited.add(start);
+		dfs(visited, graph, start);
+		return size == visited.size();
+	}
+	
+	private void dfs(Set<String> visited, Map<String, List<String>> graph, String cur) {
+		
+		List<String> neis = graph.get(cur);
+		if (neis == null) {
+			return;
+		}
+		
+		for (String nei : neis) {
+			if (visited.contains(nei)) {
+				continue;
+			} else {
+				visited.add(nei);
+				dfs(visited, graph, nei);
+			}
+		}
+	}
+	
+	private boolean isConnectedByBFS(Map<String, List<String>> graph, String start) {
+		int count = graph.size();
+		Queue<String> queue = new LinkedList<String>();
+		queue.offer(start);
+		Set<String> visited = new HashSet<String>();
+		visited.add(start);
+		
+		while (queue.size() != 0) {
+			String cur = queue.poll();
+			List<String> neis = graph.get(cur);
+			
+			if (neis != null) {
+				for (String nei : neis) {
+					if (!visited.contains(nei)) {
+						visited.add(nei);
+						queue.offer(nei);
+					}
+				}
+			}
+		}
+		
+		return visited.size() == count;
+	}
+	
+	private Map<String, List<String>> buildGraph(String[][] matches, boolean flag) {
+		int first = flag ? 0 : 1;
+		int second = flag ? 1: 0;
+		
+		Map<String, List<String>> map = new HashMap<String, List<String>>();
+		
+		for (String[] item : matches) {
+			if (map.containsKey(item[first])) {
+				map.get(item[first]).add(item[second]);
+			} else {
+				List<String> tmp = new ArrayList<String>();
+				tmp.add(item[second]);
+				map.put(item[first], tmp);
+			}
+		}
+		return map;
+	}
+	
+	private void update(Map<String, Integer> map, String val, int flag) {
+		if (map.containsKey(val)) {
+			map.put(val, map.get(val) + flag);
+		} else {
+			map.put(val, flag);
+		}
+	}
+	
+	public List<String> getEulerianPath(String[][] matches) {
+		Map<String, List<String>> graph = buildGraph(matches, true);
+		List<String> path = new ArrayList<String>();
+		
+		dfsPath(graph, path, matches[0][0]);
+		Collections.reverse(path);
+		return path;
+	}
+	
+	private void dfsPath(Map<String, List<String>> graph, List<String> path, String cur) {
+		List<String> neis = graph.get(cur);
+		if (neis != null) {
+			Iterator<String> it = neis.iterator();
+			while(it.hasNext()) {
+				String next = it.next();
+				it.remove();
+				dfsPath(graph, path, next);
+			}
+		}
+		
+		path.add(cur);
+	}
+
+}
+
+
+```
