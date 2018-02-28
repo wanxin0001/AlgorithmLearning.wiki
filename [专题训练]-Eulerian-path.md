@@ -325,3 +325,125 @@ b) 所有点入度=出度
 2. 对于无向图
 - All vertices with non-zero degree are connected.
 - If 0 or 2 vertices have odd degree and all other vertices have even degree. Note that only one vertex with odd degree is not possible in an undirected graph.
+
+### Problem 3
+最短密码序列
+
+密码长度是n, 密码的有效数字0-9, （e.g. 有效的密码可能是 0001 (n=4)）。 要求一个最短的序列，序列中一定包含密码箱的未知密码。
+
+Reference: http://massivealgorithms.blogspot.com/2016/11/poj-1780-code-google-interview-safe-box.html
+```java
+import java.util.*;
+public class ShortestPasswordSequenceTest extends AlgorithmTestBase {
+
+	@Override
+	public void runTest() {
+		System.out.println("1 digit: " + getShortestPasswordSequence(10, 1));
+		System.out.println("2 digit: " + getShortestPasswordSequence(10, 2));
+		System.out.println("2 digit size: " + getShortestPasswordSequence(10, 2).length());
+		System.out.println("3 digit: " + getShortestPasswordSequence(10, 3));
+		System.out.println("3 digit size: " + getShortestPasswordSequence(10, 3).length());
+		System.out.println("binary: 1 digit: " + getShortestPasswordSequence(2, 1));
+		System.out.println("binary: 2 digit: " + getShortestPasswordSequence(2, 2));
+		
+		System.out.println("1 digit: " + getShortestPasswordSequence1(10, 1));
+		System.out.println("2 digit: " + getShortestPasswordSequence1(10, 2));
+		System.out.println("2 digit size: " + getShortestPasswordSequence1(10, 2).length());
+		System.out.println("3 digit: " + getShortestPasswordSequence1(10, 3));
+		System.out.println("3 digit size: " + getShortestPasswordSequence1(10, 3).length());
+
+		System.out.println("binary: 1 digit: " + getShortestPasswordSequence1(2, 1));
+		System.out.println("binary: 2 digit: " + getShortestPasswordSequence1(2, 2));
+		
+		System.out.println("1 digit: " + getShortestPasswordSequence3(10, 1));
+		System.out.println("2 digit: " + getShortestPasswordSequence3(10, 2));
+		System.out.println("2 digit size: " + getShortestPasswordSequence3(10, 2).length());
+		System.out.println("3 digit: " + getShortestPasswordSequence3(10, 3));
+		System.out.println("3 digit size: " + getShortestPasswordSequence3(10, 3).length());
+	}
+	
+	public String getShortestPasswordSequence(int k, int n) {
+		int v = (int) Math.pow(k, n - 1);
+		boolean[][] visited = new boolean[v][k];
+		StringBuilder sb = new StringBuilder();
+		
+		
+		dfs(0, k, v, visited, sb);
+		
+		for (int i = 1; i < n; i++) {
+			sb.append(0);
+		}
+		return sb.reverse().toString();
+	}
+	
+	private void dfs(int u, int k, int v, boolean[][] visited, StringBuilder sb) {
+		for (int i = 0; i < k; i++) {
+			if (!visited[u][i]) {
+				visited[u][i] = true;
+				
+				dfs((u * k + i) % v, k, v, visited, sb);
+				sb.append(i);
+				
+			}
+		}
+	
+	}
+	
+	public String getShortestPasswordSequence1(int k, int n) {
+		int v = (int) Math.pow(k,  n - 1);
+		int[] edge = new int[v]; //each vertex has 10 edges
+		StringBuilder sb = new StringBuilder();
+		dfs1(0, k, v, edge, sb);
+		
+		for (int i = 1; i < n; i++) {
+			sb.append(0);
+		}
+		return sb.reverse().toString();
+	}
+	
+	private void dfs1(int u, int k, int v, int[] edge, StringBuilder sb) {
+		while(edge[u] != k) {
+			int i = edge[u]++;
+			dfs1((u * k + i) % v, k, v, edge, sb);
+			sb.append(i);
+		}
+	}
+	
+	public String getShortestPasswordSequence3(int k, int n) {
+		int v = (int) Math.pow(k,  n - 1);
+		int[] edge = new int[v]; //each vertex has 10 edges
+		StringBuilder sb = new StringBuilder();
+		
+		Stack<Integer[]> stack = new Stack<Integer[]>();
+		
+		int u = 0;
+		
+		while (true) {
+			if (edge[u] != k) {
+				stack.push(new Integer[]{u, edge[u]});
+				
+				int prev = u;
+				u = (u * k + edge[u]) % v;
+				edge[prev] += 1;
+			} else {
+				if (stack.isEmpty()) {
+					break;
+				}
+				
+				Integer[] cur = stack.pop();
+				sb.append(cur[1]);
+				u = cur[0];
+			}
+		}
+		
+		for (int i = 1; i < n; i++) {
+			sb.append(0);
+		}
+		
+		return sb.reverse().toString();
+	}
+
+}
+
+
+```
