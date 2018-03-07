@@ -59,6 +59,11 @@ public List<Integer> inorderTraversal(TreeNode root) {
 ```
 
 ## Postorder
+### Method 1
+left, right, root -> reverse -> root, right, left
+
+** What is the drawback of Method1 if we print the nodes on the fly?**
+Need to store everything in memory before we can get the whole post order traversal sequence.
 
 ```java
 public List<Integer> postorderTraversal(TreeNode root) {
@@ -91,4 +96,63 @@ public List<Integer> postorderTraversal(TreeNode root) {
     
     return result;
 }
+```
+
+### Method 2
+The problem is: we need to traverse both left and right subtrees first, then we can eliminate the root from the stack. We need an mechanism to know, when we finished visiting all subtrees' nodes.
+
+**What we need to know?**
+- The direction!
+- We are visiting down? or returning from left or returning from right?
+
+**Maintain a previous Node,** to record the previous visiting node on the traversing path, so that we know what the direction we are taking now and what is the direction we are taking next.
+**root = stack.top**
+**if previous is null -> going down (left subtree has priority)**
+**if previous is current's parent, -> going down(left substree has priority)**
+**if previous == current.left, -> left subtree finished, going current.right**
+**if previous == current.right -> right subtree finished, pop current, going up**
+
+```java
+public List<Integer> postorderTraversal(TreeNode root) {
+        List<Integer> result = new ArrayList<Integer>();
+        
+        if (root == null) {
+            return result;
+        }
+        
+        Deque<TreeNode> stack = new ArrayDeque<TreeNode>();
+        TreeNode prev = null;
+        
+        stack.offerFirst(root);
+        
+        while (!stack.isEmpty()) {
+            TreeNode cur = stack.peekFirst();
+            // go back from left substree. Need to make sure prev is not null
+            if (prev != null && cur.left == prev) {
+                if (cur.right != null) {
+                    stack.offerFirst(cur.right);
+                } else {
+                    result.add(cur.val);
+                    stack.pollFirst();
+                }
+            } else if (prev != null && cur.right == prev) {
+                result.add(cur.val);
+                stack.pollFirst();
+            } else {
+                    if (cur.left != null) {
+                        stack.offerFirst(cur.left);
+                    } else if (cur.right != null) {
+                        stack.offerFirst(cur.right);
+                    } else {
+                        result.add(cur.val);
+                        stack.pollFirst();
+                    }
+                
+            }
+            prev = cur;
+        }
+        
+        return result;
+        
+    }
 ```
