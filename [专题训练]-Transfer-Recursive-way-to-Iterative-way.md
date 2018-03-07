@@ -106,10 +106,15 @@ The problem is: we need to traverse both left and right subtrees first, then we 
 - We are visiting down? or returning from left or returning from right?
 
 **Maintain a previous Node,** to record the previous visiting node on the traversing path, so that we know what the direction we are taking now and what is the direction we are taking next.
+
 **root = stack.top**
+
 **if previous is null -> going down (left subtree has priority)**
+
 **if previous is current's parent, -> going down(left substree has priority)**
+
 **if previous == current.left, -> left subtree finished, going current.right**
+
 **if previous == current.right -> right subtree finished, pop current, going up**
 
 ```java
