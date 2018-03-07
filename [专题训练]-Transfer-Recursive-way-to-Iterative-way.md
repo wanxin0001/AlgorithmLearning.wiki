@@ -24,3 +24,11 @@ public void preOrder(TreeNode root) {
 	}
 }
 ```
+
+## In-Order
+The problem is: we can not throw away the root in the stack before we traversed all the nodes in left subtree. **How can we know we have alreay traversed all the nodes in left sub?**
+
+The root is the top element in the stack, use a helper node to store the next "visiting" node and subtree.
+1. when helper node is not null, we should traverse the subtree, so we push helper and we go left.
+2. when helper is null, means the left subtree of the root is finished, the root is the top element in the stack. We can print the top, and let helper = top.right. (traverse the left subtree first, then top, then right subtree)
+3. do 1 and 2 until helper is null and there is no nodes left in the stack.
