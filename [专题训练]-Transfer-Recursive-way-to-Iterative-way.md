@@ -57,3 +57,38 @@ public List<Integer> inorderTraversal(TreeNode root) {
         return result;
     }
 ```
+
+## Postorder
+
+```java
+public List<Integer> postorderTraversal(TreeNode root) {
+    List<Integer> result = new ArrayList<Integer>();
+    if (root == null) {
+        return result;
+    }
+    
+    Deque<TreeNode> stack = new ArrayDeque<TreeNode>();
+    Deque<Integer> tmp = new ArrayDeque<Integer>();
+    
+    stack.offerFirst(root);
+    while (!stack.isEmpty()) {
+        TreeNode cur = stack.pollFirst();
+        
+        tmp.offerFirst(cur.val);
+        
+        if (cur.left != null) {
+            stack.push(cur.left);
+        }
+        
+        if (cur.right != null) {
+            stack.push(cur.right);
+        }
+    }
+    
+    while (!tmp.isEmpty()) {
+        result.add(tmp.pollFirst());
+    }
+    
+    return result;
+}
+```
