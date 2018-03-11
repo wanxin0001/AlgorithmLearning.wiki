@@ -192,19 +192,25 @@ class Graph {
 
 void traverse(Graph graph) {
 	for (Vertex v : graph.vertices) {
-		if v is not visited -> there is new (weak) connected compontent.
+            //if v is not visited -> there is new (weak) connected compontent.
 	    dfs(v); // method 1 & method 2 both applicable
 	}
 }
 
 ```
 
+### DFS vs. Recursion:
+**Recursion:**
+- aspect1 implementation: function calling itself.
+- aspect2 pure recursion: using subproblem to solve larger problem.
 
-### Comparing to DFS on Binary Tree (a special kind of graph)
+**Implementation of DFS.**
+- can use recursion
+- or use explicit stack
 
-- Why we don't need to mark visited in this case?
+**Backtracking vs. DFS**
+- Find all paths starting from root in a binary tree. See Mark visited method 3.
 
-Because for each node in the tree, there is <= 1 incoming edges, there is no alternate paths reaching the node, in another word, during DFS, there is only one way to reach the node so that marking visited is unnecessary.
 
 ### Mark visited method 3 (O(# of paths))
 
@@ -229,8 +235,7 @@ void allPaths(Vertex v) {
 	for (Vertex n : v.neighbors) {
 		allPaths(n);
 	}
-
-	v.stae = UNVISITED;
+	v.state = UNVISITED;
 }
 
 ```
@@ -239,11 +244,43 @@ void allPaths(Vertex v) {
                                      Mark Visited                  Mark Visited 1,2
 Tree                       no need (reason: no cycle), O(n)          O(n) = O(|V| + |E|) : **|E| = |V| - 1**
 DAG                        no need (reason: no cycle). worst O(b^V)   O(|E| + |V|)
-Graph with cycle              necessary, worst O(b^|V|)               O(|E| + |V|)
+Graph with cycle              "visiting" necessary, worst O(b^|V|)               O(|E| + |V|)
 b = branching factor
 ```
 
-## Topological Order
+# Determine if a graph is (strongly) connected
+**for any possible pair of nodes n1, n2 in this graph, there exists a path n1 -> n2.**
+## 1.1 directed graph
+### Method 1: Brute Force:
+for each pair (nx, ny) --> determine if ny is reachable from nx -> starting from nx do DFS 1,2 or BFS to see if ny is reachable. 
+### Method 2: Optimized brute force
+for each nx:
+     determine if all the other nodes are reachable. **using DFS mark visited 1, 2 or BFS. **
+
+O(|V| * (|V| + |E|))
+
+### Method 3:
+**Connected graph: choose an arbitrary node n:**
+- **all the other nodes are reachable from n**
+- **all the other nodes can reach this node n**
+
+So,
+- step 1: pick an arbitrary node n as start, just do DFS/BFS, mark visited way 1 or 2. **To check if all the other nodes are reachable from n.**
+- step 2: reverse the whole graph (**reverse the direction of each edges**) and do step 1 again. **to check from any other node y, x is reachable from y.**
+O(|V| + |E|) * 3 = O(|V| + |E|)
+
+## Undirected graph
+**Undirected graph connected <=> picking an arbitrary node n, if all the other nodes are reachable.**
+Steps:
+- pick an arbitrary node as start, just do DFS/BFS, mark visited way 1 or 2.
+- if all nodes in the graph are reachable.
+- O(|V| + |E|)
+
+# Determine if a graph has cycle
+## Directed graph
+
+
+# Topological Order
 
 The **valid** input is DAG:
 
