@@ -1,5 +1,5 @@
-## How to represent a graph?
-1. adjacent matric
+# How to represent a graph?
+### 1. adjacent matric
 ```java
 class Graph {
     boolean[][] adjacentMatrix;
@@ -14,7 +14,7 @@ class Graph {
 Pros: Lookup edge for a certain pair - O(1)
 Cons: Possible sparse matrix if |E| << |V|
 
-2. Adjacent List
+### 2. Adjacent List
 ```java
 class Vertex {
     int id;
@@ -28,7 +28,26 @@ class Graph {
 Pros: space: O(|V| + |E|)
 Cons: Time complexity is O(v) to check whether there is an edge from a node to the other.
 
-### Some common scenarios:
+**Use adjacent list to compress the space needed.**
+
+Some optimaztion about lookup for a certain pair of vertices, if there is any edge connecting them.
+```
+class Vertex {
+ int id;
+ Set<Vertex> neighbors;
+}
+
+class Vertex {
+    int id;
+    Map<Vertex, Weight> neighbors;
+}
+
+class Graph {
+    Set<Vertex> vertices;
+}
+```
+
+**Some common scenarios:**
 
 1. Using integers to denote each of the nodes in the graph.
 ```java
@@ -38,6 +57,15 @@ Map<Integer, List/Set<Integer>>
 Map<Integer, Map<Integer, Integer>>
      vertex    neighbor, weight 
 ```
+### 3. edge lists
+[{n1, n2}, {n1, n4}, {n2, n3}, {n3, 4}]
+```java
+class Graph {
+    List<Edge> edges;
+}
+```
+Space: O(|E|)
+
 ## Connected Graph
 
 A graph is connected only if it meets the requirement:
@@ -45,12 +73,27 @@ A graph is connected only if it meets the requirement:
 
 **It does not related to whether the graph is directed or not**
 
-**Tips: A connected graph can be represented by one of the the nodes in graph.** 
+**Tips: A connected graph can be represented by one of the nodes in graph.**  (GraphNode seed)
+
+
+## Cyclic / Acyclic
+A very important type of graph is **Directed Acyclic Graph(DAG)**
+
+# DFS
+## What kind of problems DFS/BFS are solving? Similar things and different things.
+- they can both traverse all vertices reachable from starting node.
+- They can both find a path from a start vertex to a goal vertex. (DFS can find all paths from starting node.)
+- **backtracking**: related to **"transition procedure" (path)** instead of "state" (vertex)
+**But**
+- from some problems, DFS can do but BFS can not. (**eg: Backtracking**)
+- for the same problem, DFS can be more efficient than BFS, or BFS can be more efficient than DFS, according to different types of the input graphs.
 
 ## How would you do DFS from graph
-### Marking visited method 1
+### Classical DFS - Marking visited method 1
+**Starting from a node, traverse all the reachable nodes using depth first heuristric, and each node is only visited once.**
 - mark visited when first time **entering** the node
 - try to mark visited the node **before** all its decendants.
+- **If we don't mark visited, it may cause cycle or duplicates.**
 
 **Mark the node as _visited_ when _first time_ entering the node.**
 ```java
@@ -73,11 +116,20 @@ void dfs(Vertex v) {
 }
 ```
 - Time: O(|V| + |E|)
-- 每个node只会被visited一次 《＝》每个node只会被expand一次O（｜V｜）
-- 在expand一个node的时候，从这个node出发的所有edge都被generate一次 => 总共generate的次数 ＝＝ edge的总数 O（｜E｜）
-- 每个node可能被generate多次，但是只有第一次有效（mark visited），并且会继续从这个node expand
+- **每个node只会被visited一次 《＝》每个node只会被expand一次O（｜V｜**
+- **在expand一个node的时候，从这个node出发的所有edge都被generate一次 => 总共generate的次数 ＝＝ edge的总数 O（｜E｜**
+- **每个node可能被generate多次，但是只有第一次有效（mark visited），并且会继续从这个node expand**
 
-### Mark Visited Method 2
+**Why/When do we care about if a node is visited once or more times?**
+- Usually we only cares about the "if the vertex is reachable", not which exact path reaching the vertex.
+- If we care about different possible paths, it is a different story.
+
+**Comparing to DFS on Binary Tree (a special kind of graph), why we don't need to mark visited in this case?**
+- because for each node in the tree, there is <= 1 incoming edges, there is no alternate paths reaching the node, in another word, during DFS, there is only one way to reach the node so that marking visited is unnecessary.
+
+
+
+### Mark Visited Method 2  (**Can we mark it visited after all its descendants?**)
 **Starting N1, after visited all the nodes reachable from N1, then we mark N1 visited once and only once.**
 - Only after visited all the reachable nodes from n, we can make n visited
 - we need some additional state for each node in **"visiting"**: **a special marker of the nodes on the current DFS path to avoid duplicately visiting nodes.**
