@@ -465,6 +465,28 @@ void copy(Vertex x) {
 ```
 O(|V| + |E|)
 
+### Two ways to check if the node has been visited.
+```
+dfs(Vertex v) { // do not know if v is visited, check if it is visited in this level.
+    if v is visited
+        return;
+    mark v visited;
+    for n in v.neighbors:
+        dfs(n);
+
+}
+vs 
+
+dfs(Vertex v) { // v is visited, check if it is visited at previous level.
+    for n in v.neighbors:
+        if n is visited: 
+            continue;
+        mark n visited.
+        dfs(n);
+
+}
+```
+
 # Topological Order
 
 The **valid** input is DAG:
