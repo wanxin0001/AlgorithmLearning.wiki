@@ -244,7 +244,7 @@ void allPaths(Vertex v) {
                                      Mark Visited                  Mark Visited 1,2
 Tree                       no need (reason: no cycle), O(n)          O(n) = O(|V| + |E|) : **|E| = |V| - 1**
 DAG                        no need (reason: no cycle). worst O(b^V)   O(|E| + |V|)
-Graph with cycle              "visiting" necessary, worst O(b^|V|)               O(|E| + |V|)
+Graph with cycle              "visited" necessary, worst O(b^|V|)               O(|E| + |V|)
 b = branching factor
 ```
 
@@ -278,7 +278,192 @@ Steps:
 
 # Determine if a graph has cycle
 ## Directed graph
+### Method 1: DFS mark visited 2
+```java
+class Vertex {
+    List<Vertex> neighbors;
+    State state = State.UNVISITED;
+}
 
+List<Vertex> graph; //input is a graph, we don't know if it is connected.
+
+boolean hasCycle(List<Vertex> graph) {
+    for (Vertex v : graph) {
+        if (hasCycle(v)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+boolean hasCycle(Vertex v) {
+    if (v.state == State.VISITED) {
+        return false;
+    }
+
+    if (v.state == State.VISITING) {
+        return true; // there is a cycle.
+    }
+
+    v.state = State.VISITING;
+    for (Vertex n : v.neighbors) {
+        if (hasCycle(n)) {
+            return true;
+        }
+    }
+
+    v.state = State.VISITED;
+    return false;
+}
+```
+O(|V| + |E|)
+
+
+
+### Method2: DFS mark visited 3 (finding all paths)
+```java
+boolean hasCycle(Vertex v) {
+    if (v.state == State.VISITING) {
+        return true; // there is a cycle.
+    }
+
+    v.state = State.VISITING;
+    for (Vertex n : v.neighbors) {
+        if (hasCycle(n)) {
+            return true;
+        }
+    }
+
+    v.state = State.UNVISITED; // backtracking
+    return false;
+}
+```
+possibly exponential - O(b^|V|)
+
+### Method 3: Topological Order based on BFS
+**重要概念**
+**A directed graph does not have cycle <=> There is topological order.**
+**A directed graph has cycle <=> There is no topological order.**
+
+## Undirected graph
+Assuming there is only one connected area.
+### Method 1: DFS - mark visited 1
+```java
+enum State {
+    UNVISITED, VISITED;
+}
+
+class Vertex {
+    List<Vertex> neighbors;
+    State state = State.UNVISITED;
+}
+
+boolean hasCycle(Vertex v, Vertex prev) { // notice there is a prev node
+    if (v.state == State.VISITED) {
+        return true; // has cycle;
+    }
+    v.state = State.VISITED;
+    for (Vertex n : v.neighbors) {
+        if (n != prev && hasCycle(n, v)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+```
+hasCycle(seed, null)
+O(|V| + |E|)
+### Method 2: BFS - mark visited, record the previous node.
+
+### Method 3:
+**The undirected graph is a tree, then it satisfies the following 3 properites:**
+1. no cycle
+2. |E| + |V| - 1 --> can be proved by induction
+3. connected
+
+** if the undirected graph is a tree -> 1, 2, 3**
+- **1,2 => the undirected graph is a tree**
+- **2,3 => the undirected graph is a tree**
+- **1,3 => the undirected graph is a tree**
+
+# Determine if a graph is a tree?
+## Directed graph
+### Method 1: weak connectivity
+- from root, all the other vertices are reachable
+- from root, to any other vertex, there is one and only one path
+
+**root nodes: indegree == 0, the only vertex with indegree 0.**
+1. **Find the root. - root is the node with 0 in degree.**
+```
+traverse the whole graph -> traverse each of the edges (u, v)
+for each edge:
+   v.indegree++;
+
+O(|V| + |E|)
+```
+2. from the root, DFS, mark visited for the node when first time visiting, Mark visited 1
+- if there is any nodes visited more than once.
+- if there is any nodes not reachable.
+- O(|V| + |E|)
+
+### Method 2: (???)
+- from root, all the other vertices are reachable
+- all the other nodes are with indegree 1. (|E| = |V| - 1)
+
+## Undirected graph
+already covered above.
+
+# Clone a directed / undirected graph
+1. directed graph
+2. undirected graph
+3. make a reverse copy of the given directed graph.
+1 and 2 are the same.
+
+**Scenario 1: The given graph is represented by List<Vertex> using adjacency list.**
+for loop to traverse all the vertex and copy the vertices and the corresponding edges.
+
+**Scenario 2: The given graph is only represented by a seed node, because all the other nodes are reachable from the seed node. (week connected)**
+
+- we need some way to iterate all the nodes in the graph
+- when we iterate each node cur, we copy the node and **copy all the outgoing edges from the cur node**
+
+we don't care about if there is any cycle, we can just use mark visited method 1 or 2 DFS/BFS.
+
+```java
+Map<Vertex, Vertex> map:
+- record the mapping from the old node to new node
+- record the visited old nodes
+
+void copyGraph(Vertex x) {
+    map.put(x, new Vertex(x));
+    copy(x);
+}
+
+void copy(Vertex x) {
+    for (Vertex n : x.neighbors()) {
+        if (!map.containsKey(n)) {
+            map.put(n, new Vertex(n));
+            copy(n);
+        }
+
+        map.get(x).neighbors.add(map.get(n)); // we need to copy all the edges from current veretx x.
+    }
+}
+
+void copy(Vertex x) {
+    for (Vertex n : x.neighbors()) {
+        if (!map.containsKey(n)) {
+            map.put(n, new Vertex(n));
+            copy(n);
+        }
+
+        map.get(n).neighbors.add(map.get(x)); // we need to copy all the edges entering current veretx x.
+    }
+}
+```
+O(|V| + |E|)
 
 # Topological Order
 
