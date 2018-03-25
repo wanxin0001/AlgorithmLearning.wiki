@@ -10,3 +10,64 @@
 操作一:给序列的第i个数加上X (X可以为负数)
 
 操作二:询问序列中最大的数是什么? 格式query(start, end)，表示区间[start, end]内，最大值是多少？
+
+# Example:
+1. How to build a segment tree with maxVal in the interval
+```java
+/**
+ * Definition of SegmentTreeNode:
+ * public class SegmentTreeNode {
+ *     public int start, end, max;
+ *     public SegmentTreeNode left, right;
+ *     public SegmentTreeNode(int start, int end, int max) {
+ *         this.start = start;
+ *         this.end = end;
+ *         this.max = max
+ *         this.left = this.right = null;
+ *     }
+ * }
+ */
+
+public class Solution {
+    /**
+     * @param A: a list of integer
+     * @return: The root of Segment Tree
+     */
+    public SegmentTreeNode build(int[] A) {
+        if (A == null || A.length == 0) {
+            return null;
+        }
+        
+        return helper(A, 0, A.length - 1);
+    }
+    
+    private SegmentTreeNode helper(int[] A, int left, int right) {
+        if (left > right) {
+            return null;
+        }
+        
+        if (left == right) {
+            SegmentTreeNode cur = new SegmentTreeNode(left, right, A[left]);
+            return cur;
+        }
+        
+        SegmentTreeNode leftNode = helper(A, left, (right + left) / 2);
+        SegmentTreeNode rightNode = helper(A, (left + right) / 2 + 1, right);
+        
+        int maxVal = Integer.MIN_VALUE;
+        if (leftNode != null) {
+            maxVal = Math.max(maxVal, leftNode.max);
+        }
+        
+        if (rightNode != null) {
+            maxVal = Math.max(maxVal, rightNode.max);
+        }
+        
+        SegmentTreeNode cur = new SegmentTreeNode(left, right, maxVal);
+        cur.left = leftNode;
+        cur.right = rightNode;
+        
+        return cur;
+    }
+}
+```
