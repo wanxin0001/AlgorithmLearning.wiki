@@ -12,7 +12,7 @@
 操作二:询问序列中最大的数是什么? 格式query(start, end)，表示区间[start, end]内，最大值是多少？
 
 # Example:
-1. How to build a segment tree with maxVal in the interval
+## How to build a segment tree with maxVal in the interval
 ```java
 /**
  * Definition of SegmentTreeNode:
@@ -71,3 +71,85 @@ public class Solution {
     }
 }
 ```
+构造线段树的时间复杂度和空间复杂度都为O(n)
+
+### 举一反三：
+
+*如果需要区间的最小值:
+
+root.min = Math.min(root.left.min, root.right.min);
+
+*如果需要区间的和:
+
+root.sum = root.left.sum + root.right.sum;
+
+## How to modify a value (http://www.lintcode.com/en/problem/segment-tree-modify/)
+```java
+public class Solution {
+    /**
+     * @param root: The root of segment tree.
+     * @param index: index.
+     * @param value: value
+     * @return: nothing
+     */
+    public void modify(SegmentTreeNode root, int index, int value) {
+        if (root == null) {
+            return;
+        }
+        
+        if (root.start == index && root.end == index) {
+            root.max = value;
+            return;
+        }
+        
+        int mid = (root.end + root.start) / 2;
+        if (index <= mid) {
+            modify(root.left, index, value);
+        } else {
+            modify(root.right, index, value);
+        }
+        
+        root.max = Integer.MIN_VALUE;
+        if (root.left != null) {
+            root.max = Math.max(root.max, root.left.max);
+        }
+        if (root.right != null) {
+            root.max = Math.max(root.max, root.right.max);
+        }
+    }
+}
+```
+复杂度 log(n)
+
+## How to query a segment?
+http://www.lintcode.com/en/problem/segment-tree-query/
+```java
+public class Solution {
+    /**
+     *@param root, start, end: The root of segment tree and 
+     *                         an segment / interval
+     *@return: The maximum number in the interval [start, end]
+     */
+    public int query(SegmentTreeNode root, int start, int end) {
+        if (root == null) {
+            return -1;
+        }
+        
+        if (root.start == start && root.end == end) {
+            return root.max;
+        }
+        
+        int mid = (root.start + root.end) / 2;
+        
+        
+        if (start > mid) {
+            return query(root.right, start, end);
+        } else if (end <= mid) {
+            return query(root.left, start, end);
+        } else {
+            return Math.max(query(root.left, start, mid), query(root.right, mid + 1, end));
+        }
+    }
+}
+```
+查询的时间复杂度为O(log(n))
