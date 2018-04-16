@@ -63,6 +63,83 @@ while (cur != init) {
 Collections.reverse(path);
 ```
 
+### Strategy 2.2 find all shortest paths
+- do BFS, and record **all the prev nodes (not only one) on the shortest path** for each of the nodes.
+- do DFS on the new graph using the "prev" relation to find all paths. 
+```
+public List<List<Vertex>> findShortestPaths(Vertex init, Vertex goal) {
+	// handle all concer cases
+	// if (init == goal) return ..;
+
+	Queue<Vertex> q = new LinkedList<>();
+	Map<Vertex, Integer> shortestPath = new HashMap<>();
+	Map<Vertex, List<Vertex>> prevNodes = new HashMap<>();
+
+	shortestPath.put(init, 0);
+	prevNodes.put(init, new ArrayList<Vertex>());
+
+	q.offer(init);
+	int level = 0; 
+	while (!q.isEmpty()) {
+		int size = q.size();
+		//q1: can we terminate at first time generate N3? No
+		//q2: can we terminate at expanding N3? Yes
+		//q3: terminate when all the shortest path level finishes for N3.
+		for (int i = 0; i < size; i++) {
+			Vertex cur = q.poll(); // cur vertex at level
+			for (Vertex nei : cur.neighbors) {
+				// if not visited
+				//   - record #level of shortest Path, add cur to prevNodes.
+				// else already visited
+				//   - if #level of cur shortest path is the same as before, add cur to prevNodes.
+				if (!shortestPath.contains(nei)) {
+					shortestPath.put(nei, level + 1);
+					List<Vertex> prev = new ArrayList<>();
+					prev.add(cur);
+					prevNodes.put(nei, prev);
+					q.offer(nei);
+				} else if (shortestPath.get(nei) == level + 1) {
+					prevNodes.get(nei).add(cur);
+				}
+			}
+		}
+
+		level++;
+		if (shortestPath.contains(goal)) {
+			break;
+		}
+	}
+
+	return findAllPath(prevNodes, goal, init);
+
+}
+
+private List<List<Vertex>> findAllPath(Map<Vertex, List<Vertex>> prevNodes, Vertex init, Vertex goal) {
+	List<List<Vertex>> result = new ArrayList<List<Vertex>>();
+	List<Vertex> curList = new ArrayList<>();
+	dfs(prevNodes, init, goal, curList, result);
+	return result;
+}
+
+private void dfs(Map<Vertex, List<Vertex>> prev, Vertex cur, Vertex goal, 
+	List<Vertex> curList, List<List<Vertex>> result) {
+	//base case
+	if (cur == goal) {
+		curList.add(cur);
+		result.add(new ArrayList<>(curList));
+		curList.remove(curList.size() - 1);
+		return;
+	}
+
+	//induction rule
+	curList.add(cur);
+	for (Vertex nei : prev.get(cur)) {
+		dfs(prev, nei, goal, curList, result);
+	}
+	curList.remove(curList.size() - 1);
+}
+```
+
 # DFS
 ## Recursion VS DFS(Search Algorithm)
 
