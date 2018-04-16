@@ -157,7 +157,62 @@ private void dfs(Map<Vertex, List<Vertex>> prev, Vertex cur, Vertex goal,
 ** if there is a shortest path from A to B, the overlapping point should be at the **middle** of the shortest path.
 * O(2 * n^(k/2)) = O(n ^ (k / 2)); 
 
+```
+int biDirectionalBFS(Node a, Node b) {
+	BFSImpl bfsA = new BFSImpl(a);
+	BFSImpl bfsB = new BFSImpl(b);
 
+	while (bfsA.hasNodesToExplore() && bfsB.hasNodesToExplore()) {
+		int shortest = bfsA.nextRound(bfsB);
+		if (shortest != -1) } {
+			return shortest;
+		}
+
+		shortest = bfsB.nextRound(bfsA);
+		if (shortest != -1) {
+			return shortest;
+		}
+	}
+
+	return -1; // not reachable.
+}
+
+class BFSImpl {
+	private Queue<Node> queue;
+	private Map<Node, Integer> visited; // visited nodes from init and its shortest path length from int
+
+	public BFSImpl(Node init) {
+		queue = new ArrayDeque<Node>();
+		visited = new HashMap<Node, Integer>();
+		queue.offer(init);
+		visited.put(init, 0);
+	}
+
+	public boolean hasNodesToExplore() {
+		return !queue.isEmpty();
+	}
+
+	//generate next level
+	public int nextRound(BFSImpl reverse) {
+		int size = queue.size();
+		for (inti i = 0; i < size; i++) {
+			Node cur = queue.poll();
+			for (Node nei : cur.neighbors) {
+				// check if it is overlapped with the reverse BFS explored area.
+				if (reverse.visited.containsKey(nei)) {
+					return reverse.visited.gei(nei) + visited.get(cur) + 1;
+				}
+
+				// generate from A for all the neighbors
+				if (!visited.containsKey(nei)) {
+					visited.put(nei, visited.get(cur) + 1);
+					queue.offer(nei);
+				}
+			}
+		}
+		return -1;
+	}
+```
 # DFS
 ## Recursion VS DFS(Search Algorithm)
 
