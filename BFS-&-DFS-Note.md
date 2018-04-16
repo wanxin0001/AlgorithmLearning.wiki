@@ -140,6 +140,16 @@ private void dfs(Map<Vertex, List<Vertex>> prev, Vertex cur, Vertex goal,
 }
 ```
 
+### Strategy 3. Bi-Directional BFS1
+- try to accelerate the process of finding shortest path using BFS.
+- before we find the shortest path to goal state, we still explore a lot of other nodes.
+
+The complexity:
+```
+uni=directional BFS1
+- from A, do (k level) BFS1, see if we can find B
+- O(n ^ k)
+```
 # DFS
 ## Recursion VS DFS(Search Algorithm)
 
