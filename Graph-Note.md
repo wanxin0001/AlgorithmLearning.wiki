@@ -567,6 +567,13 @@ F(n) =F(n - 1) + F(n - 2) --> the topological order must  be 1, 2, 3, 4, 5 ... n
 
 *Recursion + Memorization ==> the order of calculating the results for each of the subproblems is following the topological order.**
 
+## BFS Solution 
+* how do we know that a task can be executed? - if all the dependency tasks executed!
+* how do we represent this? edge(a, b) means b depends on a. We only cares about in-degree: # of edges end at the vertex. 
+* which is the first task to be executed? in-degree == 0 - means no dependency tasks!
+what do we do when we execute one task?
+* if a -> b and a is executed, then b's dependency on a is eliminated, we can let b's in-degree -1
+
 ## Classic Questions
 
 1. Two int arrays with same length, how to get the dot product?
