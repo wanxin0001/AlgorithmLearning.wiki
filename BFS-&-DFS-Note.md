@@ -144,12 +144,20 @@ private void dfs(Map<Vertex, List<Vertex>> prev, Vertex cur, Vertex goal,
 - try to accelerate the process of finding shortest path using BFS.
 - before we find the shortest path to goal state, we still explore a lot of other nodes.
 
-The complexity:
-```
-uni=directional BFS1
+**Uni-directional BFS1**
 - from A, do (k level) BFS1, see if we can find B
 - O(n ^ k)
-```
+
+**Bi-directional BFS1**
+* each round, do 1 level BFS from A and 1 level BFS from B
+** check if there is any overlapped element from the explored area from A and explored area from B.
+*** when generate new elements from A: check if it is explored from B
+*** when generate new elements from B: check if it is explored from A
+* until we find the **first overlap** - from A and B, both do n/2 levels
+** if there is a shortest path from A to B, the overlapping point should be at the **middle** of the shortest path.
+* O(2 * n^(k/2)) = O(n ^ (k / 2)); 
+
+
 # DFS
 ## Recursion VS DFS(Search Algorithm)
 
