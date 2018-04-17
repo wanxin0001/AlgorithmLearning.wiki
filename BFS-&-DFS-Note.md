@@ -213,6 +213,55 @@ class BFSImpl {
 		return -1;
 	}
 ```
+# Best First Search
+**Most basic Best First Search - Dijkstra Algorithm.**
+* heuristic (v to goal) is always **0**
+```
+
+/*
+candidate vertices of next min estimated cost: rv {} - some kind of data structure.
+*/
+initialize rv: {startVertex}
+for each round: {
+	// what is the logic?
+	// 1. pick the smallest cost vertex from rv.
+	v = rv.pollBest();
+	// 2. expand v, only look at the neighbors of v. edges weight >= 0
+	for (neighbor n : v.neighbors) {
+		// generate all neighbors.
+		// shortest path from start, passing through v.
+		calculate the cost of n, v.cost + weight(v -> n)
+		if (n already poled out before) do nothing; // case 1
+		if (n not in rv) insert n to rv; // case 2
+		if (n already in rv and cur cost < prev cost) update n in rv; // case 3 
+	}
+}
+```
+
+**The life cycle of a vertex**
+```
+generated multiple times
+      |
+offer/update into rv --> case2 / case3
+      |
+expand from rv -- shortest path is determined.
+      |
+might be generated later as well. Just ignore -- case1
+```
+
+## Deduplication
+**Deduplication at expension**
+* when a vertex is already expanded, we don't need to **expand it or generate it again.**
+**Deduplication at generation**
+* There is no deduplication at generation in classical BFS2, it is a special optimization in some particular type of graphs.
+* when can we do this?
+** cost will never be changed even it could be from different paths
+
+** or later generation won't give a better estimated cost.
+
+** reduce time / space complexity.
+
+
 # DFS
 ## Recursion VS DFS(Search Algorithm)
 
