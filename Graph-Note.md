@@ -587,3 +587,6 @@ Time: O(# of non-zero elemets in both of the two arrays)
 1.2 What if one of the array has very samll number of non-zeros, the other one has a lot of non-zeros? Two lists with size n1, n2, where n1 >> n2.
 
 (Answer: binary search. O(n2 * logn1))
+
+# Graph Representation
+* 不需要一开始把整个图构建出来，因为我们解决问题的时候很可能只会遍历其中一部分。 
