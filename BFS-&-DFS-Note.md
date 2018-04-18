@@ -261,6 +261,9 @@ might be generated later as well. Just ignore -- case1
 
 ** reduce time / space complexity.
 
+### Sample problem and code sample
+https://leetcode.com/problems/network-delay-time/description/
+
 
 # DFS
 ## Recursion VS DFS(Search Algorithm)
