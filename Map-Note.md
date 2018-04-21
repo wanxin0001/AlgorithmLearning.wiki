@@ -1,8 +1,10 @@
 ## Map + DDL
 * **If you know the position of the node in DDL, remove operation is O(1)**
 * *Maintain the order of access sequence.*
-** **tail - most recently visited**
-** **head - least recently visited**
+
+**tail - most recently visited**
+
+**head - least recently visited**
 * Use Case: Move an element from an arbitrary position to another position with the requirement:
 1. remove from arbitrary position - O(1)
 2. add to the new position - O(1)
