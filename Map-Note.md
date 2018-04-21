@@ -1,3 +1,11 @@
+# Hybrid data structure
+## Classic problems
+* To implement a data structure that can do two things:
+1. void insert(int) - insert a new element
+
+2. int median() get the median of all the inserted elments 
+
+
 ## Map + DDL
 * **If you know the position of the node in DDL, remove operation is O(1)**
 * *Maintain the order of access sequence.*
