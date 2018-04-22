@@ -1,5 +1,5 @@
-= PriorityQueue =
-== 经典问题 ==
+=PriorityQueue=
+==经典问题==
 * Top k, k smallest
 * find median
 * BFS2
@@ -64,3 +64,23 @@ The benefits of TreeMap/TreeSet(BBST):
 * floor()/ ceiling() is O(logn)
 * lookup is O(logn)
 * sorted sequenced view / range view is much more efficient (eg: for subnet with range view in [x, y], you can use iterator to achieve amortized O(1) next())
+
+==Top K problems - Top K smallest / largest==
+1. k-th smallest/largest element in unsorted array
+2. k smallest/largest elements in unsorted array
+3. The k closest points in 3D space to point of (0, 0, 0) - distance to (0, 0, 0)
+4. k sorted array/list, pick one element from each of them, what is the smallest range, the range is defined as the difference between the largest one and the smallest one?
+```
+{1, 5, 1}
+{2, 4, 20}
+{6, 15}
+Solution [5, 4, 6]
+```
+5. K-diff sorted array (each of the element has at most k as distance to its sorted position), how to sort it efficiently? < O(nlogn)
+```
+Example:
+A = {3, 2, 1, 5, 4, 6} k = 2
+
+
+time O(nlogK)
+```
