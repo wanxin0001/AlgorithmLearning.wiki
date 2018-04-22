@@ -1,17 +1,18 @@
-=PriorityQueue=
-==经典问题==
+
+#PriorityQueue
+##经典问题
 * Top k, k smallest
 * find median
 * BFS2
 
 * heapify: O(n) convert an arbitary array to its PriorityQueue representation.  (percolateUp, percolateDown)
 * The prerequisite of O(logn) for update() is the position(index) must be known
-== Possible solutions to make update(value) / remove(value) more efficient ==
+## Possible solutions to make update(value) / remove(value) more efficient
 * **Lazy deletion**: mark the value as delete but not really remove it. remove it only when it is at the top of the heap.
 * **Maintail the mapping of the value with its position(index). HashMap**  (This will be powerful, but hard to implement (need to implement all internal operaitons of the PriorityQueue))
 * **Use "TreeSet/TreeMap"**
 
-==Difference between PriorityQueue and Balanced BST (TreeMap, TreeSet)==
+##Difference between PriorityQueue and Balanced BST (TreeMap, TreeSet)
 ```
                        PriorityQueue             TreeMap, TreeSet
 getMax/Min                O(1)                        O(logn)
@@ -65,7 +66,7 @@ The benefits of TreeMap/TreeSet(BBST):
 * lookup is O(logn)
 * sorted sequenced view / range view is much more efficient (eg: for subnet with range view in [x, y], you can use iterator to achieve amortized O(1) next())
 
-==Top K problems - Top K smallest / largest==
+## Top K problems - Top K smallest / largest
 1. k-th smallest/largest element in unsorted array
 2. k smallest/largest elements in unsorted array
 3. The k closest points in 3D space to point of (0, 0, 0) - distance to (0, 0, 0)
