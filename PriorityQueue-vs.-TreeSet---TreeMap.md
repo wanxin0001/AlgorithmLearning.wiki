@@ -1,6 +1,6 @@
 
-#PriorityQueue
-##经典问题
+# PriorityQueue
+## 经典问题
 * Top k, k smallest
 * find median
 * BFS2
@@ -12,7 +12,7 @@
 * **Maintail the mapping of the value with its position(index). HashMap**  (This will be powerful, but hard to implement (need to implement all internal operaitons of the PriorityQueue))
 * **Use "TreeSet/TreeMap"**
 
-##Difference between PriorityQueue and Balanced BST (TreeMap, TreeSet)
+## Difference between PriorityQueue and Balanced BST (TreeMap, TreeSet)
 ```
                        PriorityQueue             TreeMap, TreeSet
 getMax/Min                O(1)                        O(logn)
