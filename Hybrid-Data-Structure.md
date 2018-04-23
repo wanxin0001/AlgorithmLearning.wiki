@@ -51,6 +51,23 @@ choice 1: remove the largest node with value 2 --> orderedSet.floor(new Node(2, 
 choice 2: remove the smallest node with value 2 --> orderedSet.ceiling(new Node(2, 0));
 ```
 
+Questions 1.5: Sliding window median numbers (For an array with size n, find all size K window medians)
+
+## Top k problems Set 2 - **Top k Trend / Frequency**
+Find top k frequent visited urls(top k discussed tweets) from a long list of visited urls.
+
+* Version 1: offline algorithm. HashMap<url, frequencey> -> Top K largest problem
+* Version 2: online algorithm
+```
+Operations:
+read(url)
+- the url's corresponding frequency++ -> HashMap<url, frequency>
+- if the url is already in topK -> update()
+- if the url is not in topK
+-- compare with the least frequency in the top K -> min()
+--- <= do nothing O(1)
+--- >, pop() + offer()
+```
 
 ## Map + DDL
 * **If you know the position of the node in DDL, remove operation is O(1)**
