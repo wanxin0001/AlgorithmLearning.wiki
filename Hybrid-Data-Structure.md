@@ -1,0 +1,70 @@
+## Classic problems
+* To implement a data structure that can do two things:
+1. void insert(int) - insert a new element
+2. int median() get the median of all the inserted elements 
+
+What's more?
+3. delete(int) delete one element from the data structure
+* Choice 1: **HashedPriorityQueue**
+```
+class HashedPriorityQueue { // we implement this by ourselves.
+    Map<Integer, Integer> indexMap; //maintains the map of value to corresponding index
+    int[] array;
+}
+```
+* Choice 2: **Lazy deletion**
+```
+标记哪些element is marked deleted
+1. Set<Element> deleted
+2. class Node {
+    Element ele;
+    boolean isDeleted;
+}
+
+// when the element to be removed is the top element:
+while (!minHeap.isEmpty() && minHeap.peek().isDeleted()) {
+    minHeap.pop();
+}
+```
+* Choice 3 **TreeSet**
+**How to handle duplicates? (Important)**
+```
+use a counter for the insert operation:    counter
+insert(1)    0 (1, 0)
+insert(1)    1 (1, 1)
+insert(2)    2 (2, 2)
+delete(1)     ----
+insert(2)    3 (2, 3)
+
+TreeSet<Node> orderedSet;
+class Node implements Comparable<Node> {
+    Integer value;
+    int index;
+    public int compareTo(Node another) {
+          first, compare value
+          then, compare index;
+    } 
+}
+
+delete(2) -->
+choice 1: remove the largest node with value 2 --> orderedSet.floor(new Node(2, counter))
+choice 2: remove the smallest node with value 2 --> orderedSet.ceiling(new Node(2, 0));
+```
+
+
+## Map + DDL
+* **If you know the position of the node in DDL, remove operation is O(1)**
+* *Maintain the order of access sequence.*
+
+**tail - most recently visited**
+
+**head - least recently visited**
+* Use Case: Move an element from an arbitrary position to another position with the requirement:
+1. remove from arbitrary position - O(1)
+2. add to the new position - O(1)
+
+### Classic Problems
+* Design a cache that can support: put(key, value), delete(key), get(key), List<Entry> getKMostRecentKeys(int k) -- most recently accessed k <key, value>s. (*HashMap + DDL maintain the access order.*)
+* Design LRU Cache (https://leetcode.com/problems/lru-cache/description/) (**Note: no matter get() or put(), before you move it to tail, don't forget to connect its prev and next nodes first.**)
+
+
