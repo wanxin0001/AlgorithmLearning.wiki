@@ -1,4 +1,5 @@
-## Design a map supporting operations.
+## Classic Questions
+### Design a map supporting the following operations:
 ```
 Value put(Key k, Value v)
 Value remove(Key k)
