@@ -557,6 +557,60 @@ void execute(Vertex v, List<Vertex> topoOrder) {
 }
 ```
 
+### Proposal 2: BFS
+```
+Graph -- a list of nodes
+L -> Empty list that will contain the topological order of the nodes
+S -> **Data Structure** of all nodes with no incoming edges candidates
+
+Initialize S: put all nodes with in-degree 0 into S - O(|V|)
+
+while S is non-empty do
+    remove a node n from S
+    add n to tail of L
+    for each node m with an edge e from n to m do
+       //remove edge e from the graph
+       m.indegree--;
+       if m.indegree == 0 then
+           insert m into S
+
+// S is empty
+if graph has nodes then
+    return error (graph has at least one cycle)
+else 
+    return L (a topologically sorted order)
+```
+"Topo order <===> we need a queue" XXX this is really bad.
+
+0. **Determine if the directed graph has only one valid topological order.**
+
+-> check for each step, if in the S there is only one choice.
+
+1. **if there are multiple possible topological order, return the lexicographically smallest one.**
+
+Queue -> PriorityQueue.
+
+2. **Given an ordered list of the vertices of a given graph, determine if it is the topological order.**
+
+* Method 1: Topological order
+
+check if each element is in S. S -> use Set; (s -> all the candidates task can be executed next step --> **all indegree 0 tasks**)
+
+* Method 2: Optimize space by only checking indegree
+```
+Map<Node, Indegree>
+  - check if the task can be executed <===> check if the indegree of the task is 0.
+```
+
+3. **Find all possible topological orders of a given graph**
+```
+for x in (1, 2, 3, 4)
+   if x.indegree == 0
+       dfs(... next level)
+```
+4. **Suppose you can execute multiple tasks at a time, each of the task takes the same amount of time, that is the minimum time to finish all the tasks**
+
+
 ### Better Proposal 2 (DFS)
 **Step 1: Run DFS mark visited 2 on the given graph to get the topo order list.**
 
