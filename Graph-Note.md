@@ -610,6 +610,11 @@ for x in (1, 2, 3, 4)
 ```
 4. **Suppose you can execute multiple tasks at a time, each of the task takes the same amount of time, that is the minimum time to finish all the tasks**
 
+### Note for Topological Order
+* Be care of the key - value order in map. For example, if A depends on B,
+- Regards to DFS, key is A, value is a list of B.
+- Regards to BFS, key is B, value is a list of A.
+
 
 ### Better Proposal 2 (DFS)
 **Step 1: Run DFS mark visited 2 on the given graph to get the topo order list.**
