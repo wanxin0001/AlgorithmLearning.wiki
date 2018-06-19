@@ -11,6 +11,97 @@
 * height: The height of a node is the number of edges on the **longest** path from the node to a leaf. A leaf node will have a height of 0.
 * binary search tree
 
+## Tree Traversal
+### Inorder Traversal
+1. Recursion:
+    * Pros: elegant
+    * Cons: stack space
+```java
+private List<Integer> inorderTraversalByRecursion(TreeNode root) {
+        if (root == null) {
+            return new ArrayList<Integer>();
+        }
+        
+        List<Integer> result = new ArrayList<Integer>();
+        
+        result.addAll(inorderTraversal(root.left));
+        result.add(root.val);
+        result.addAll(inorderTraversal(root.right));
+        return result;
+    }
+```
+2. Iteration way
+```java
+private List<Integer> inorderTraversalByIteration(TreeNode root) {
+        List<Integer> result = new ArrayList<Integer>();
+        
+        Deque<TreeNode> stack = new ArrayDeque<TreeNode>();
+        
+        TreeNode cur = root;
+        while (!stack.isEmpty() || cur != null) {
+            if (cur == null) {
+                cur = stack.pollFirst();
+                result.add(cur.val);
+                cur = cur.right;
+            }
+            
+            while (cur != null) {
+                stack.offerFirst(cur);
+                cur = cur.left;
+            }
+        }
+        
+        return result;
+    }
+```
+* Time: O(n)
+* Space: O(hight)
+
+3. Iterator way
+```java
+private class InorderIterator {
+        Deque<TreeNode> stack;
+        
+        public InorderIterator(TreeNode root) {
+            stack = new ArrayDeque<TreeNode>();
+            push(root);
+        }
+        
+        public boolean hasNext() {
+            return stack.size() != 0;
+        }
+        
+        public int next() {
+            TreeNode cur = stack.pollFirst();
+            int val = cur.val;
+            push(cur.right);
+            
+            return val;
+        }
+        
+        public void push(TreeNode node) {
+            while (node != null) {
+                stack.offerFirst(node);
+                node = node.left;
+            }
+        }
+    }
+    
+    private List<Integer> inorderTraversalByIterator(TreeNode root) {
+        InorderIterator it = new InorderIterator(root);
+        List<Integer> result = new ArrayList<Integer>();
+        while (it.hasNext()) {
+            result.add(it.next());
+        }
+        return result;
+    }
+    
+```
+**Iterator Applications**: 
+* The iterator will provide a sequence view of the original binary tree.
+* Inorder sequence view is especially useful for BST --> It is a sorted sequence
+* Grouping the traversal logic in a delegated place for better coding / logic structure.
+* **Second largest node in the given BST** -> **The second traversing node in reverse inorder (right->root->left)**
 
 
 ## Binary Tree and Binary Search Tree
