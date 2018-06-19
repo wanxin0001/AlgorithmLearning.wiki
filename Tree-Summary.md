@@ -1,3 +1,12 @@
+**Binary Tree, Binary Search Tree -> General Tree -> Graph**
+### Tree concepts
+* balanced tree: The constraint is generally applied recursively to every subtree. That is, the tree is only balanced if: 
+* * The left and right subtrees' heights differ by at most one, 2. 
+* * The left subtree is balanced, AND
+* * The right subtree is balanced
+
+##Binary Tree and Binary Search Tree
+
 * **Trick: base case usually refers to the NULL ChildNode below the leaf node**
 ```java
 public void preOrder(TreeNode root) {
