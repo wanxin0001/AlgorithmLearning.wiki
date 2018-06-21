@@ -110,6 +110,9 @@ private class InorderIterator {
 * Tree Level Traversal 199. Binary Tree Right Side View (https://leetcode.com/problems/binary-tree-right-side-view/description/)
     * BFS Time: O(n), Space O(max(# of nodes on the same level)) (heap)  (Good for very long sinlge linked list tree)
     * DFS Time: O(n), Space O(height) -> stack (Good for perfect tree)
+* Tree Prune:
+    * https://leetcode.com/problems/binary-tree-pruning/description/
+    * https://leetcode.com/problems/trim-a-binary-search-tree/description/
 
 
 
