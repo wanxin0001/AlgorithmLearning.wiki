@@ -104,6 +104,16 @@ private class InorderIterator {
 * **Second largest node in the given BST** -> **The second traversing node in reverse inorder (right->root->left)**
 
 
+## Good questions:
+* 230. Kth Smallest Element in a BST and its followup (https://leetcode.com/problems/kth-smallest-element-in-a-bst/description/)
+* 270. Closest Binary Search Tree Value (https://leetcode.com/problems/closest-binary-search-tree-value/description/)
+* Tree Level Traversal 199. Binary Tree Right Side View (https://leetcode.com/problems/binary-tree-right-side-view/description/)
+    * BFS Time: O(n), Space O(max(# of nodes on the same level)) (heap)  (Good for very long sinlge linked list tree)
+    * DFS Time: O(n), Space O(height) -> stack (Good for perfect tree)
+
+
+
+
 ## Binary Tree and Binary Search Tree
 
 * **Trick: base case usually refers to the NULL ChildNode below the leaf node**
