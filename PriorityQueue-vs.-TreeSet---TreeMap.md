@@ -31,7 +31,7 @@
 * The prerequisite of O(logn) for update() is the position(index) must be known
 ## Possible solutions to make update(value) / remove(value) more efficient
 * **Lazy deletion**: mark the value as delete but not really remove it. remove it only when it is at the top of the heap.
-* **Maintail the mapping of the value with its position(index). HashMap**  (This will be powerful, but hard to implement (need to implement all internal operaitons of the PriorityQueue))
+* **Maintain the mapping of the value with its position(index). HashMap**  (This will be powerful, but hard to implement (need to implement all internal operations of the PriorityQueue))
 * **Use "TreeSet/TreeMap"**
 
 ## Difference between PriorityQueue and Balanced BST (TreeMap, TreeSet)
