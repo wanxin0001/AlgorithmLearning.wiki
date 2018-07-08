@@ -81,6 +81,7 @@ SortedSet<E> tailSet(E fromElement, boolean inclusive)
 
 The benefit of PriorityQueue
 * getMax in maxHeap or getMin in minHeap is O(1)
+
 The benefits of TreeMap/TreeSet(BBST):
 * update /delete value is O(logn)
 * we can achieve at the same time, get max and get min are all O(logn)
