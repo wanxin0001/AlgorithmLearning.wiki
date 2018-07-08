@@ -107,9 +107,4 @@ Map<Key, ArrayList<Time, Value>>
 * Design LRU Cache (https://leetcode.com/problems/lru-cache/description/) (**Note: no matter get() or put(), before you move it to tail, don't forget to connect its prev and next nodes first.**)
 
 
-## To Do questions:
-* https://leetcode.com/problems/top-k-frequent-words/description/
-* https://leetcode.com/problems/top-k-frequent-elements/description/
-
-
 
