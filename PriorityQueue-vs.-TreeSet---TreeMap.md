@@ -1,5 +1,27 @@
 
 # PriorityQueue
+## Heap
+* The root of the tree is at index 0.
+* left child of index i = 2 * i + 1
+* right child of index i = 2 * i + 2
+* parent of index i = (i - 1) / 2
+### Basic Heap Internal Operations
+1. percolateUp()
+* when to use? -> the element need to be moved up. For example, when offering a new element into the heap.
+* how? -> compare the element with its parent, move it up when necessary. Do this until the element does not need to be moved.
+
+2. percolateDown()
+* when to use? -> The element need to be moved down to maintain the heap's property. For example, when poll the root element from the heap
+* how? move the last element to the top position. compare the element with its two children. swap with the smallest child.
+
+3. Heapify()
+* Convert an array into a heap in O(n) time by using percolateDown. (If using percolateUp, it will take O(nlogn))
+* how? -> **For each node that has at least one child, we perform percolateDown() action, in this order of from the nodes on the deepest level to the root.**
+
+**Key points**
+* percolateUp(int index): 1. offer(), 2. update()
+* percolateDown(int index): 1. poll()  2. update() 3. heapify()
+
 ## 经典问题
 * Top k, k smallest
 * find median
