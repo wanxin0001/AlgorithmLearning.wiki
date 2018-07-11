@@ -63,3 +63,33 @@ public TreeNode LCA(TreeNode root, Set<TreeNode> set) {
      return left == null ? right : left;
 }
 ```
+Q5.4 LCA for two nodes in k-nary tree
+
+Q5.5 Lowest common ancestors for k nodes of K nodes.
+```
+class TreeNode {
+    int val;
+    List<TreeNode> children;
+}
+
+public TreeNode LCA(TreeNode root, Set<TreeNode> nodes) {
+    if (root == null || nodes.contains(root)) {
+        return root;
+    }
+
+    int counter = 0;
+    TreeNode tmp = null;
+    for (TreeNode child : root.children) {
+        TreeNode node = LCA(child, nodes);
+        if (node != null) {
+            counter++;
+            if (counter > 1) {
+                 return root;
+            }
+             tmp = node;
+        }
+    }
+
+     return tmp;
+}
+```
