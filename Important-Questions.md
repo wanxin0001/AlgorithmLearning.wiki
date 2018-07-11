@@ -93,3 +93,4 @@ public TreeNode LCA(TreeNode root, Set<TreeNode> nodes) {
      return tmp;
 }
 ```
+Q5.6 LCA for two nodes a and b in a very large tree that contains billions of nodes.
