@@ -94,3 +94,6 @@ public TreeNode LCA(TreeNode root, Set<TreeNode> nodes) {
 }
 ```
 Q5.6 LCA for two nodes a and b in a very large tree that contains billions of nodes.
+
+## Tree Path Questions
+124. Binary Tree Maximum Path Sum (https://leetcode.com/problems/binary-tree-maximum-path-sum/description/) The max path from any node to any node
