@@ -41,3 +41,6 @@ public interface Comparator {
     public int compare(T o1, T o2);
 }
 ```
+
+## LCA Tree
+236. Lowest Common Ancestor of a Binary Tree (https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/description/)
