@@ -45,3 +45,21 @@ public interface Comparator {
 ## LCA Tree
 236. Lowest Common Ancestor of a Binary Tree (https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/description/)
 235. Lowest Common Ancestor of a Binary Search Tree (https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/description/)
+
+Q5.3:Lowest common ancestors of k nodes.
+```
+public TreeNode LCA(TreeNode root, Set<TreeNode> set) {
+    if (root == null || set.contains(root)) {
+        return root;
+    }
+
+     TreeNode left = LCA(root.left, set);
+     TreeNode right = LCA(root.right, set);
+
+     if (left != null && right != null) {
+         return root;
+     }
+
+     return left == null ? right : left;
+}
+```
