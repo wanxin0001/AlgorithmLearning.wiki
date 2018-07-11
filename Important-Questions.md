@@ -97,3 +97,4 @@ Q5.6 LCA for two nodes a and b in a very large tree that contains billions of no
 
 ## Tree Path Questions
 124. Binary Tree Maximum Path Sum (https://leetcode.com/problems/binary-tree-maximum-path-sum/description/) The max path from any node to any node
+* Time complexity is O(n) and space complexity is O(logn) if tree is balanced.
