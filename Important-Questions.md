@@ -98,3 +98,16 @@ Q5.6 LCA for two nodes a and b in a very large tree that contains billions of no
 ## Tree Path Questions
 124. Binary Tree Maximum Path Sum (https://leetcode.com/problems/binary-tree-maximum-path-sum/description/) The max path from any node to any node
 * Time complexity is O(n) and space complexity is O(logn) if tree is balanced.
+
+## Basic Questions
+### Difference between TCP and UDP
+* Both TCP and UDP are protocols used for sending bits of data — known as packets — over the Internet.
+* TCP is not just one way communication — the remote system sends packets back to acknowledge it is received your packets.
+* TCP guarantees the recipient will receive the packets in order by numbering them. 
+* The recipient sends messages back to the sender saying it received the messages. If the sender does not get a correct response, it will resend the packets to ensure the recipient received them. 
+* Packets are also checked for errors. 
+* TCP is all about this reliability — packets sent with TCP are tracked so no data is lost or corrupted in transit. 
+* The UDP protocol works similarly to TCP, but it throws all the error-checking stuff out. All the back-and-forth communication and deliverability guarantees slow things down.
+* When using UDP, packets are just sent to the recipient. The sender will not wait to make sure the recipient received the packet — it will just continue sending the next packets. 
+* If you are the recipient and you miss some UDP packets, too bad — you can not ask for those packets again. There is no guarantee you are getting all the packets and there is no way to ask for a packet again if you miss it, but losing all this overhead means the computers can communicate more quickly.
+* UDP is frequently used for live broadcasts and online games.
