@@ -111,3 +111,6 @@ Q5.6 LCA for two nodes a and b in a very large tree that contains billions of no
 * When using UDP, packets are just sent to the recipient. The sender will not wait to make sure the recipient received the packet — it will just continue sending the next packets. 
 * If you are the recipient and you miss some UDP packets, too bad — you can not ask for those packets again. There is no guarantee you are getting all the packets and there is no way to ask for a packet again if you miss it, but losing all this overhead means the computers can communicate more quickly.
 * UDP is frequently used for live broadcasts and online games.
+
+### TCP 三次握手
+https://github.com/jawil/blog/issues/14
