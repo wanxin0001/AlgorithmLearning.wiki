@@ -159,3 +159,7 @@ Therefore the output is 7.
 * DFS + Memorization
 
 **Good reading for negative number followup: https://leetcode.com/problems/combination-sum-iv/discuss/85038/JAVA:-follow-up-using-recursion-and-memorization.**
+
+254. Factor Combinations (https://leetcode.com/problems/factor-combinations/description/)
+容易出bug。 因为题目说不要直接返回target，很容易在选择时直接写i< target, 但是在这种情况下就无法满足最终target ＝＝ 1的情况。所以solution是在最终check 解的size是不是大于1.
+
