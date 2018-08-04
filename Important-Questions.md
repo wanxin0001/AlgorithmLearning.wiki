@@ -134,3 +134,28 @@ Output:
 ]
 ```
 40. Combination Sum II (https://leetcode.com/problems/combination-sum-ii/description/) Including the duplicated elements but all elements are positive.
+
+377. Combination Sum IV (https://leetcode.com/problems/combination-sum-iv/description/) DP
+```
+nums = [1, 2, 3]
+target = 4
+
+The possible combination ways are:
+(1, 1, 1, 1)
+(1, 1, 2)
+(1, 2, 1)
+(1, 3)
+(2, 1, 1)
+(2, 2)
+(3, 1)
+
+Note that different sequences are counted as different combinations.
+
+Therefore the output is 7.
+```
+
+377. Combination Sum IV (https://leetcode.com/problems/combination-sum-iv/description/)
+* DP 
+* DFS + Memorization
+
+**Good reading for negative number followup: https://leetcode.com/problems/combination-sum-iv/discuss/85038/JAVA:-follow-up-using-recursion-and-memorization.**
