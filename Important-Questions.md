@@ -170,6 +170,209 @@ Therefore the output is 7.
 732. My Calendar III (https://leetcode.com/problems/my-calendar-iii/description/) bug: 当比较order时，如果order相同，需要end放在前面。
 435. Non-overlapping Intervals (https://leetcode.com/problems/non-overlapping-intervals/description/)
 
+## Can I Win
+394. Coins in a Line (https://www.lintcode.com/problem/coins-in-a-line/description)
+395. Coins in a Line II https://www.lintcode.com/problem/coins-in-a-line-ii/description
+```
+public class Solution {
+    /**
+     * @param values: a vector of integers
+     * @return: a boolean which equals to true if the first player will win
+     */
+    public boolean firstWillWin(int[] values) {
+       if (values == null || values.length == 0) {
+           return false;
+       } else if (values.length <= 2) {
+           return true;
+       }
+       
+       Map<Integer, Integer> map = new HashMap<Integer, Integer>();
+       map.put(values.length, 0);
+       map.put(values.length - 1, values[values.length - 1]);
+       map.put(values.length - 2, values[values.length - 1] + values[values.length - 2]);
+       
+       int first = getMoney(values, 0, map);
+       int sum = 0;
+       for (int val : values) {
+        sum += val; 
+       }
+       
+       return first * 2 > sum;
+    }
+    
+    private int getMoney(int[] values, int pos, Map<Integer, Integer> map) {
+        
+        if (pos > values.length) { //bug
+            return 0;
+        }
+        
+        if (map.containsKey(pos)) {
+            return map.get(pos);
+        }
+        
+        int val = Math.max(
+            Math.min(getMoney(values, pos + 2, map), getMoney(values, pos + 3, map)) + values[pos],
+            Math.min(getMoney(values, pos + 3, map), getMoney(values, pos + 4, map)) + values[pos] + values[pos + 1]);
+        
+        map.put(pos, val);
+        return val;
+    }
+}
+
+
+public class Solution {
+    /**
+     * @param values: a vector of integers
+     * @return: a boolean which equals to true if the first player will win
+     */
+    public boolean firstWillWin(int[] values) {
+       if (values == null || values.length == 0) {
+           return false;
+       } else if (values.length <= 2) {
+           return true;
+       }
+       
+       Map<Integer, Integer> map = new HashMap<Integer, Integer>();
+       map.put(values.length, 0);
+       map.put(values.length - 1, values[values.length - 1]);
+       map.put(values.length - 2, values[values.length - 1] + values[values.length - 2]);
+       
+       
+       int sum = 0;
+       for (int val : values) {
+        sum += val; 
+       }
+       
+       int first = getMoney(values, 0, map);
+       
+       return first * 2 > sum;
+    }
+    
+    private int getMoney(int[] values, int pos, Map<Integer, Integer> map) {
+        
+        if (pos > values.length) { //bug
+            return 0;
+        }
+        
+        if (map.containsKey(pos)) {
+            return map.get(pos);
+        }
+        
+        int sum = 0;
+        for (int i = pos; i < values.length; i++) {
+            sum += values[i];
+        }
+        
+        int val = sum - Math.min(getMoney(values, pos + 1, map), getMoney(values, pos + 2, map));
+        
+        map.put(pos, val);
+        return val;
+    }
+}
+
+
+public class Solution {
+    /**
+     * @param values: a vector of integers
+     * @return: a boolean which equals to true if the first player will win
+     */
+    public boolean firstWillWin(int[] values) {
+        if (values == null || values.length == 0) {
+            return false;
+        } else if (values.length <= 2) {
+            return true;
+        }
+        
+        int[] f = new int[values.length + 1];
+        int size = values.length;
+        f[size] = 0;
+        f[size - 1] = values[size - 1];
+        f[size - 2] = values[size - 1] + values[size - 2];
+        f[size - 3] = values[size - 3] + values[size - 2];
+        
+        for (int i = size - 4; i >= 0; i--) {
+            f[i] = Math.max(
+                Math.min(f[i + 2], f[i + 3]) + values[i],
+                Math.min(f[i + 3], f[i + 4]) + values[i] + values[i + 1]
+                );
+        }
+        
+        int sum = 0;
+        for (int val : values) {
+            sum += val;
+        }
+        
+        return f[0] * 2 > sum;
+    }
+}
+
+
+public class Solution {
+    /**
+     * @param values: a vector of integers
+     * @return: a boolean which equals to true if the first player will win
+     */
+    public boolean firstWillWin(int[] values) {
+        if (values == null || values.length == 0) {
+            return false;
+        } else if (values.length <= 2) {
+            return true;
+        }
+        
+        int[] f = new int[values.length + 1];
+        int size = values.length;
+        f[size] = 0;
+        f[size - 1] = values[size - 1];
+        f[size - 2] = values[size - 1] + values[size - 2];
+        f[size - 3] = values[size - 3] + values[size - 2];
+        
+        for (int i = size - 4; i >= 0; i--) {
+            f[i] = Math.max(
+                Math.min(f[i + 2], f[i + 3]) + values[i],
+                Math.min(f[i + 3], f[i + 4]) + values[i] + values[i + 1]
+                );
+        }
+        
+        int sum = 0;
+        for (int val : values) {
+            sum += val;
+        }
+        
+        return f[0] * 2 > sum;
+    }
+}
+
+
+public class Solution {
+    /**
+     * @param values: a vector of integers
+     * @return: a boolean which equals to true if the first player will win
+     */
+    public boolean firstWillWin(int[] values) {
+        if (values == null || values.length == 0) {
+            return false;
+        } else if (values.length <= 2) {
+            return true;
+        }
+        
+        int[] f = new int[values.length + 1];
+        int size = values.length;
+        f[size] = 0;
+        f[size - 1] = values[size - 1];
+        f[size - 2] = values[size - 1] + values[size - 2];
+
+        int sum = values[size - 1] + values[size - 2];
+        
+        for (int i = size - 3; i >= 0; i--) {
+            sum += values[i];
+            f[i] = sum - Math.min(f[i + 1], f[i + 2]);
+        }
+        
+        return f[0] * 2 > sum;
+    }
+}
+```
+
 ## To Do
 https://leetcode.com/problems/set-intersection-size-at-least-two/solution/
 https://leetcode.com/problems/task-scheduler/description/
