@@ -179,6 +179,59 @@ public class MergeSortClass {
 	}
 }
 ```
+Without static Helper[]
+```
+public class Solution {
+  
+  public int[] mergeSort(int[] array) {
+    if (array == null || array.length == 0) {
+      return array;
+    }
+    mergeSortHelper(array, 0, array.length - 1);
+    return array;
+  }
+
+  private void mergeSortHelper(int[] array, int left, int right) {
+    if (left >= right) {
+      return;
+    }
+
+    int mid = left + (right - left) / 2;
+    mergeSortHelper(array, left, mid);
+    mergeSortHelper(array, mid + 1, right);
+    merge(array, left, mid, right);
+  }
+
+  private void merge(int[] array, int left, int mid, int right) {
+    int[] helper = new int[right - left + 1];
+    int first = left;
+    int second = mid + 1;
+    int pos = 0;
+    while (first <= mid && second <= right) {
+      if (array[first] < array[second]) {
+        helper[pos++] = array[first++];
+      } else {
+        helper[pos++] = array[second++];
+      }
+    }
+
+    while (first <= mid) {
+      helper[pos++] = array[first++];
+    }
+
+    while (second <= right) {
+      helper[pos++] = array[second++];
+    }
+
+    for (int i = 0; i < helper.length; i++) {
+      array[left + i] = helper[i];
+    }
+  }
+}
+
+```
+
+
 **经典题型**
 - Sort A1B2C3D4 -> ABCD1234
 - (**Advanced**) Sort ABCD1234 -> A1B2C3D4
