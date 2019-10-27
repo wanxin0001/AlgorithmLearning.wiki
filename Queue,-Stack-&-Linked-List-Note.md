@@ -73,6 +73,7 @@ pubilc ListNode reverseList(ListNode head) {
 ```
 - Find the middle node of a linked list
 ```java
+
 public ListNode findMiddle(ListNode head) {
 	if (head == null) {
 		return head;
@@ -81,7 +82,7 @@ public ListNode findMiddle(ListNode head) {
 	ListNode slow = head;
 	ListNode fast = head;
 
-	while (fast.next != null && fast.next.next != null) {
+	while (fast.next != null && fast.next.next != null) { // when returns the first median one. If we want to return the second median one, we need fast != null && fast.next != null
 		slow = slow.next;
 		fast = fast.next.next;
 	}
